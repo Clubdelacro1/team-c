@@ -181,7 +181,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 // Dónde se guardan las inscripciones (app web de Google que escribe en la planilla)
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwpjQ1VytidVD2ygrGfgv6uKKqj9tC_VDhH_zpq6qlhYKeejC35T19t5fOLHWmrsxwW/exec";
 
-const P = { des: 8000, veg: 14000, carne: 16000, especial: 16000, asado: 21000 };
+const P = { des: 7000, veg: 12000, carne: 15000, asado: 20000 };
 const ENS = "ensalada de lechuga, rúcula, repollo, tomate y zanahoria";
 // tipo: c = carnívoro, v = veggie, t = para todos
 const DIAS = [
@@ -208,8 +208,8 @@ const DIAS = [
   { dia: "Lunes 11", corto: "Lun 11", des: true,
     alm: [ { t: "t", n: "Fainá rellena de verduras + hummus de girasol, ensalada y salsita", p: P.veg, i: "harina de garbanzo, puerro, verdeo, zanahoria, zuccini, hummus de girasol, huevo y arroz. Con ensalada de lechuga, rúcula, repollo, tomate y remolacha" } ],
     cena: [
-      { t: "c", n: "Arepas con rellenos de carne y ensalada", p: P.especial, i: "arepas de harina de maíz, carne picada, porotos negros, garbanzos, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" },
-      { t: "v", n: "Arepas con rellenos veggie y ensalada", p: P.especial, i: "arepas de harina de maíz, soja, porotos negros, garbanzos, remolacha, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" } ] },
+      { t: "c", n: "Arepas con rellenos de carne y ensalada", p: P.carne, i: "arepas de harina de maíz, carne picada, porotos negros, garbanzos, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" },
+      { t: "v", n: "Arepas con rellenos veggie y ensalada", p: P.veg, i: "arepas de harina de maíz, soja, porotos negros, garbanzos, remolacha, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" } ] },
   { dia: "Martes 12", corto: "Mar 12", des: true,
     alm: [
       { t: "c", n: "Ensalada fresh de quinoa con pollo", p: P.carne, i: "quinoa, pollo, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" },
@@ -220,7 +220,7 @@ const DIAS = [
     postre: "Brownie" },
   { dia: "Miércoles 13", corto: "Mié 13", des: true,
     alm: [ { t: "t", n: "Ensalada de pastas con salsa de nuez y huevo", p: P.veg, i: "pasta tirabuzón, acelga o espinaca, rúcula, repollo, tomate, zanahoria, nueces y huevo, con aceite de oliva y aceto" } ],
-    cena: [ { t: "t", n: "Pizzas para todes", p: P.especial, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula" } ] },
+    cena: [ { t: "t", n: "Pizzas para todes", p: P.veg, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula" } ] },
   { dia: "Jueves 14", corto: "Jue 14", des: true,
     alm: [
       { t: "c", n: "Risotto de hongos con pollo", p: P.carne, i: "arroz yamaní, hongos de pino, pollo, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" },
