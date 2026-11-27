@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocina La Revo 2027</title>
+<meta name="description" content="Menú e inscripción al servicio de cocina de La Revo · El Campito · 7 al 15 de enero de 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+:root{
+  --bg:#FBF6EE; --panel:#FFFFFF; --ink:#2A2118; --muted:#6E6153; --line:#E8DDCC;
+  --accent:#C2541B; --accent-ink:#FFFFFF; --accent-soft:#F8E6D8;
+  --veg:#2F7A47; --veg-soft:#E1F1E5; --meat:#A33A2A; --meat-soft:#F7E1DC;
+  --all:#6B5A2E; --all-soft:#F1EAD4;
+  --display:"Fraunces",Georgia,serif; --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#17130F; --panel:#211B15; --ink:#F2EAE0; --muted:#B3A595; --line:#3A3027;
+  --accent:#F08A4B; --accent-ink:#1E140C; --accent-soft:#3A2618;
+  --veg:#78C98F; --veg-soft:#1C3324; --meat:#EE8C7B; --meat-soft:#3B211C;
+  --all:#D9C48A; --all-soft:#332B18; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17130F; --panel:#211B15; --ink:#F2EAE0; --muted:#B3A595; --line:#3A3027;
+  --accent:#F08A4B; --accent-ink:#1E140C; --accent-soft:#3A2618;
+  --veg:#78C98F; --veg-soft:#1C3324; --meat:#EE8C7B; --meat-soft:#3B211C;
+  --all:#D9C48A; --all-soft:#332B18; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding:0 16px 64px}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.hero{padding:40px 0 24px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
+.lead{color:var(--muted);margin:12px 0 0;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 8px}
+.price{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.price .k{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.price.c .k{color:var(--meat)} .price.v .k{color:var(--veg)}
+.price .n{font-family:var(--display);font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.price .s{color:var(--muted);font-size:14px}
+.cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;border:1px solid transparent;cursor:pointer;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-family:inherit}
+.btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+section{margin-top:40px}
+section > h2{font-size:28px}
+.sub{color:var(--muted);margin:6px 0 16px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:12px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.day > summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.day > summary::-webkit-details-marker{display:none}
+.day > summary h3{font-size:20px}
+.day > summary .hint{color:var(--muted);font-size:14px}
+.day > summary::after{content:"+";font-size:22px;color:var(--muted);font-weight:700}
+.day[open] > summary::after{content:"–"}
+.meal{padding:4px 16px 14px;border-top:1px solid var(--line)}
+.meal h4{margin:12px 0 8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.dish{border-radius:12px;padding:10px 12px;margin-bottom:8px;border:1px solid transparent}
+.dish.c{background:var(--meat-soft)} .dish.v{background:var(--veg-soft)} .dish.t{background:var(--all-soft)}
+.dish .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.dish .name{font-weight:800}
+.tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.dish.c .tag{color:var(--meat)} .dish.v .tag{color:var(--veg)} .dish.t .tag{color:var(--all)}
+.ing{font-size:14px;color:var(--muted);margin-top:4px}
+.ing b{color:var(--ink);font-weight:700}
+.dessert{font-size:14px;margin-top:4px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+.field{margin-bottom:20px}
+.field > label,.field > .q{display:block;font-weight:800;margin-bottom:6px}
+.req{color:var(--accent)}
+.help{font-size:14px;color:var(--muted);margin:-2px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+textarea{min-height:80px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.opt .t{flex:1}
+.opt .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.pick{display:none}
+.pick.on{display:block}
+.pick fieldset{border:0;padding:0;margin:0 0 16px}
+.pick legend{font-family:var(--display);font-size:20px;font-weight:700;margin-bottom:8px}
+.pick .when{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 6px}
+.total{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-weight:800;margin:8px 0 20px}
+.total .n{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
+.pay{background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-bottom:20px}
+.pay .alias{font-family:var(--display);font-size:24px;font-weight:700}
+.msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
+.msg.err{background:var(--meat-soft);color:var(--meat)}
+.done{text-align:center;padding:28px 12px}
+.done h2{font-size:28px;margin-bottom:8px}
+footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
+@media (max-width:420px){.prices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Servicio de cocina</div>
+    <h1>La Revo 2027 · El Campito</h1>
+    <p class="lead">Comida casera, rica y hecha con amor para los 9 días del encuentro. Mirá el menú de cada día, con sus ingredientes, y anotate abajo.</p>
+    <div class="facts">
+      <span class="chip">📅 Jueves 7 al viernes 15 de enero</span>
+      <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
+    </div>
+    <div class="prices">
+      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n">$240.000</div><div class="s">Todas las comidas y postres</div></div>
+      <div class="price v"><div class="k">Menú completo veggie</div><div class="n">$210.000</div><div class="s">Todas las comidas y postres</div></div>
+    </div>
+    <p class="sub">También podés elegir solo algunas comidas sueltas.</p>
+    <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
+  </header>
+
+  <section id="menu">
+    <h2>Menú día por día</h2>
+    <p class="sub">Tocá cada día para ver los platos y sus ingredientes principales.</p>
+    <div class="legend"><span><i class="dot" style="background:var(--meat)"></i>Carnívoro</span><span><i class="dot" style="background:var(--veg)"></i>Veggie</span><span><i class="dot" style="background:var(--all)"></i>Para todos</span></div>
+    <div id="days"></div>
+  </section>
+
+  <section id="inscripcion">
+    <h2>Inscripción</h2>
+    <p class="sub">Completá tus datos y elegí tu menú. Los campos con <span class="req">*</span> son obligatorios.</p>
+    <form id="f" novalidate>
+      <div class="field"><label for="nombre">Nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="tel">Número de teléfono (WhatsApp) <span class="req">*</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Con código de país si sos de afuera" required></div>
+
+      <div class="field"><span class="q">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro</span><span class="p">$240.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie</span><span class="p">$210.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
+        </div>
+      </div>
+
+      <div class="pick" id="pick">
+        <fieldset id="pDes"><legend>Desayunos</legend></fieldset>
+        <fieldset id="pAlm"><legend>Almuerzos</legend></fieldset>
+        <fieldset id="pCen"><legend>Cenas</legend></fieldset>
+        <div class="total"><span>Total de tus comidas</span><span class="n" id="tot">$0</span></div>
+      </div>
+
+      <div class="field"><span class="q">¿Tenés alguna preferencia alimentaria? <span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pref" value="Como de todo"><span class="t">Como de todo</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Sí, vegetariano"><span class="t">Sí, vegetariano</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Sí, vegano"><span class="t">Sí, vegano</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Otra"><span class="t">Otra (contanos abajo)</span></label>
+        </div>
+      </div>
+      <div class="field"><label for="fav">¿Cuál es tu comida favorita, o algo que no podría faltar? 😝</label><input id="fav" name="fav" type="text"></div>
+      <div class="field"><label for="alergia">¿Sos alérgicx a algún alimento, o hay algo que nos quieras contar?</label><p class="help">Si es así, el primer día acercate a la cocina así sabemos quién sos y te guardamos tu plato.</p><textarea id="alergia" name="alergia"></textarea></div>
+
+      <div class="pay"><div class="help" style="margin:0 0 2px">Pago por transferencia al alias</div><div class="alias">ferlucino</div></div>
+      <div class="field"><span class="q">¿Cómo abonás? <span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="pago" value="Transferencia al alias ferlucino"><span class="t">Transferencia al alias ferlucino</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Wise - Prex - Cuenta extranjera"><span class="t">Wise, Prex o cuenta extranjera</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Me gustaría pagar en 2 cuotas"><span class="t">Me gustaría pagar en 2 cuotas</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t">Solo puedo pagar en efectivo</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Otra"><span class="t">Otra (por ejemplo, si ya tenés las comidas incluidas)</span></label>
+        </div>
+      </div>
+      <button class="btn" type="submit" id="send" style="width:100%">Enviar inscripción</button>
+      <div id="out"></div>
+    </form>
+  </section>
+  <footer>Cocina La Revo · El Campito 2027</footer>
+</div>
+
+<script>
+// Dónde se guardan las inscripciones (app web de Google que escribe en la planilla)
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbwpjQ1VytidVD2ygrGfgv6uKKqj9tC_VDhH_zpq6qlhYKeejC35T19t5fOLHWmrsxwW/exec";
+
+const P = { des: 8000, veg: 14000, carne: 16000, especial: 16000, asado: 21000 };
+const ENS = "ensalada de lechuga, rúcula, repollo, tomate y zanahoria";
+// tipo: c = carnívoro, v = veggie, t = para todos
+const DIAS = [
+  { dia: "Jueves 7", corto: "Jue 7",
+    cena: [
+      { t: "c", n: "Guiso de lentejas con carne", p: P.carne, i: "lentejas, carne para guiso, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto" },
+      { t: "v", n: "Guiso de lentejas veggie", p: P.veg, i: "lentejas, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto" } ] },
+  { dia: "Viernes 8", corto: "Vie 8", des: true,
+    alm: [ { t: "t", n: "Variedad de tartas con ensaladas", p: P.veg, i: "tartas de jamón y queso, de verduras (acelga o espinaca), de choclo y de cebolla y queso. Con " + ENS } ],
+    cena: [ { t: "t", n: "Milhojas de papas con ensalada y salsas", p: P.veg, i: "papa, crema de leche, queso, manteca y nuez moscada. Con " + ENS } ] },
+  { dia: "Sábado 9", corto: "Sáb 9", des: true,
+    alm: [
+      { t: "c", n: "Barbacoa de cerdo con arroz y ensalada", p: P.carne, i: "cerdo desmechado en salsa barbacoa, arroz blanco, ensalada de lechuga, rúcula, repollo y tomate" },
+      { t: "v", n: "Pastel de papa veggie con ensalada y salsita", p: P.veg, i: "puré de papa, relleno de lentejas y soja con calabaza, cebolla y morrón. Con ensalada de lechuga, rúcula y tomate" } ],
+    cena: [
+      { t: "c", n: "Pastas con salsa boloñesa de carne", p: P.carne, i: "pasta integral, carne picada y soja, salsa de tomate, cebolla y ajo" },
+      { t: "v", n: "Pastas con salsa boloñesa veggie", p: P.veg, i: "pasta integral, soja y lentejas, salsa de tomate, zanahoria, morrón, cebolla y queso rallado" } ] },
+  { dia: "Domingo 10", corto: "Dom 10", des: true,
+    alm: [ { t: "t", n: "Pastel veggie gratinado, con verduras salteadas, ensaladas y salsas", p: P.veg, i: "quinoa, garbanzos, berenjena, morrón, cebolla, puerro, huevo, queso y castañas de cajú. Con ensalada de lechuga, rúcula, repollo y tomate" } ],
+    cena: [
+      { t: "c", n: "Pollo al horno con papas y ensalada", p: P.carne, i: "pata muslo al horno con pimentón, papas y " + ENS },
+      { t: "v", n: "Fideos de arroz con tofu y verduras", p: P.veg, i: "fideos de arroz, tofu, berenjena, morrón, cebolla, salsa de soja y curry" } ],
+    postre: "Chocotorta" },
+  { dia: "Lunes 11", corto: "Lun 11", des: true,
+    alm: [ { t: "t", n: "Fainá rellena de verduras + hummus de girasol, ensalada y salsita", p: P.veg, i: "harina de garbanzo, puerro, verdeo, zanahoria, zuccini, hummus de girasol, huevo y arroz. Con ensalada de lechuga, rúcula, repollo, tomate y remolacha" } ],
+    cena: [
+      { t: "c", n: "Arepas con rellenos de carne y ensalada", p: P.especial, i: "arepas de harina de maíz, carne picada, porotos negros, garbanzos, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" },
+      { t: "v", n: "Arepas con rellenos veggie y ensalada", p: P.especial, i: "arepas de harina de maíz, soja, porotos negros, garbanzos, remolacha, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" } ] },
+  { dia: "Martes 12", corto: "Mar 12", des: true,
+    alm: [
+      { t: "c", n: "Ensalada fresh de quinoa con pollo", p: P.carne, i: "quinoa, pollo, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" },
+      { t: "v", n: "Ensalada fresh de quinoa con tofu", p: P.veg, i: "quinoa, tofu, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" } ],
+    cena: [
+      { t: "c", n: "Asado full con ensaladas y papa", p: P.asado, i: "asado, vacío y chorizo, con papas y " + ENS },
+      { t: "v", n: "Medallones veggie con ensaladas y papa", p: P.veg, i: "medallones veggie, papas y " + ENS } ],
+    postre: "Brownie" },
+  { dia: "Miércoles 13", corto: "Mié 13", des: true,
+    alm: [ { t: "t", n: "Falafel con dip, ensaladas y/o puré", p: P.veg, i: "garbanzos, harina de garbanzo, perejil, cebolla, ajo y comino, con arroz y ensalada de lechuga, rúcula, repollo y tomate con cajú" } ],
+    cena: [ { t: "t", n: "Pizzas para todes", p: P.especial, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula" } ] },
+  { dia: "Jueves 14", corto: "Jue 14", des: true,
+    alm: [
+      { t: "c", n: "Risotto de hongos con pollo", p: P.carne, i: "arroz yamaní, hongos de pino, pollo, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" },
+      { t: "v", n: "Risotto de hongos veggie", p: P.veg, i: "arroz yamaní, hongos de pino, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" } ],
+    cena: [
+      { t: "c", n: "Sándwich full carnívoro y ensaladas", p: P.carne, i: "pan, carne desmechada con cebolla y morrón, lechuga y tomate" },
+      { t: "v", n: "Sándwich full veggie y ensaladas", p: P.veg, i: "pan, hongos portobello, berenjena, zuccini, cebolla y morrón, lechuga y tomate" } ],
+    postre: "Crumble de manzana" },
+  { dia: "Viernes 15", corto: "Vie 15", des: true,
+    alm: [
+      { t: "c", n: "Milanesas de carne con papas y ensaladas", p: P.carne, i: "milanesas de carne, puré de papa y ensalada de lechuga, rúcula, repollo y tomate" },
+      { t: "v", n: "Milanesas veggie con papas y ensaladas", p: P.veg, i: "milanesas de berenjena, puré de papa y ensalada de lechuga, rúcula, repollo y tomate" } ] }
+];
+const DES = { n: "Desayuno", i: "café, té, leche y leche vegetal, frutas (banana, manzana, durazno), granola, chía pudding, pasta de maní, frutos secos, miel y huevo. Opción con tofu para veganos" };
+const TAG = { c: "Carnívoro", v: "Veggie", t: "Para todos" };
+const money = n => "$" + n.toLocaleString("es-AR");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- menú ----
+const dishHtml = d => `<div class="dish ${d.t}"><div class="row"><span class="name">${esc(d.n)}</span><span class="tag">${TAG[d.t]}</span></div><div class="ing"><b>Lleva:</b> ${esc(d.i)}</div></div>`;
+document.getElementById("days").innerHTML = DIAS.map((d, k) => {
+  const partes = [];
+  if (d.des) partes.push(`<div class="meal"><h4>Desayuno</h4>${dishHtml({ t: "t", n: DES.n, i: DES.i })}</div>`);
+  if (d.alm) partes.push(`<div class="meal"><h4>Almuerzo</h4>${d.alm.map(dishHtml).join("")}</div>`);
+  if (d.cena) partes.push(`<div class="meal"><h4>Cena</h4>${d.cena.map(dishHtml).join("")}${d.postre ? `<div class="dessert">🍰 <b>Postre:</b> ${esc(d.postre)}</div>` : ""}</div>`);
+  const hint = [d.des && "desayuno", d.alm && "almuerzo", d.cena && "cena"].filter(Boolean).join(", ");
+  return `<details class="day"${k === 0 ? " open" : ""}><summary><div><h3>${d.dia}</h3><div class="hint">${hint}</div></div></summary>${partes.join("")}</details>`;
+}).join("");
+
+// ---- elegir comidas sueltas ----
+const opt = (grupo, val, txt, precio) => `<label class="opt"><input type="checkbox" name="${grupo}" value="${esc(val)}" data-p="${precio}"><span class="t">${esc(txt)}</span><span class="p">${money(precio)}</span></label>`;
+const pDes = DIAS.filter(d => d.des).map(d => opt("des", `Desayuno ${d.corto} - ${money(P.des)}`, `Desayuno ${d.dia.toLowerCase()}`, P.des)).join("");
+document.getElementById("pDes").insertAdjacentHTML("beforeend", `<div class="opts">${pDes}</div>`);
+const grupo = (key, id, palabra) => {
+  const html = DIAS.filter(d => d[key]).map(d => `<div class="when">${d.dia}</div><div class="opts">${d[key].map(x => opt(id, `${palabra} ${d.corto} ${TAG[x.t].toLowerCase()} - ${money(x.p)} ${x.n}`, x.n + (x.t === "t" ? "" : ` (${TAG[x.t].toLowerCase()})`), x.p)).join("")}</div>`).join("");
+  document.getElementById(id === "alm" ? "pAlm" : "pCen").insertAdjacentHTML("beforeend", html);
+};
+grupo("alm", "alm", "Almuerzo"); grupo("cena", "cen", "Cena");
+
+const f = document.getElementById("f"), pick = document.getElementById("pick");
+const sumar = () => { const t = [...f.querySelectorAll(".pick input:checked")].reduce((s, i) => s + Number(i.dataset.p), 0); document.getElementById("tot").textContent = money(t); return t; };
+f.addEventListener("change", e => {
+  if (e.target.name === "servicio") pick.classList.toggle("on", e.target.value === "Solo algunas comidas");
+  sumar();
+});
+
+// ---- enviar ----
+const out = document.getElementById("out");
+const err = m => { out.innerHTML = `<div class="msg err">${esc(m)}</div>`; };
+f.addEventListener("submit", async e => {
+  e.preventDefault(); out.innerHTML = "";
+  const v = n => (f.elements[n].value || "").trim();
+  const radio = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const marcados = n => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value).join(", ");
+  const servicio = radio("servicio"), suelto = servicio === "Solo algunas comidas";
+  if (!v("nombre")) return err("Falta tu nombre y apellido."), f.elements.nombre.focus();
+  if (!v("tel")) return err("Falta tu número de teléfono."), f.elements.tel.focus();
+  if (!servicio) return err("Elegí qué servicio querés contratar.");
+  if (suelto && !f.querySelector(".pick input:checked")) return err("Marcá al menos una comida.");
+  if (!radio("pref")) return err("Contanos tu preferencia alimentaria.");
+  if (!radio("pago")) return err("Elegí cómo vas a abonar.");
+  if (!SHEET_URL) return err("La inscripción todavía no está conectada. Probá de nuevo más tarde.");
+  const datos = {
+    nombre: v("nombre"), telefono: v("tel"), servicio,
+    desayunos: suelto ? marcados("des") : "", almuerzos: suelto ? marcados("alm") : "", cenas: suelto ? marcados("cen") : "",
+    total: suelto ? sumar() : (servicio.includes("carnívoro") ? 240000 : 210000),
+    preferencia: radio("pref"), favorita: v("fav"), alergias: v("alergia"), pago: radio("pago")
+  };
+  const b = document.getElementById("send"); b.disabled = true; b.textContent = "Enviando…";
+  try {
+    const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "error");
+    f.innerHTML = `<div class="done"><h2>¡Listo, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada.</p><p>Total: <b>${money(datos.total)}</b><br>Alias para transferir: <b>ferlucino</b></p><p class="help">Nos vemos en El Campito.</p></div>`;
+    f.scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (x) {
+    b.disabled = false; b.textContent = "Enviar inscripción";
+    err("No se pudo enviar. Revisá tu conexión y probá de nuevo.");
+  }
+});
+</script>
+</body>
+</html>
