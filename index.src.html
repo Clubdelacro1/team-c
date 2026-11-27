@@ -425,19 +425,19 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
     const e = ev();
     if (e){
       const tot = compute(e), tengo = e.tengo || {}, g = gastosEv(e);
-      const compras = [["Categoría","Ingrediente","Cantidad","Unidad","Dónde se compra","Comprado","Precio","Precio por","Gastado real","Falta comprar","Costo de lo que falta","Costo total","Fuente del precio"]];
+      const compras = [["Categoría","Ingrediente","Cantidad","Unidad","Dónde se compra","Comprado","Precio","Precio por","Gastado real","Falta comprar","Costo de lo que falta","Costo total","Fuente del precio","Cuándo se usa"]];
       let totalCosto = 0, totalReal = 0, totalFalta = 0;
       Object.keys(tot).sort((a, b) => { const ia = S.insumos[a] || {}, ib = S.insumos[b] || {}; return (CATS.indexOf(ia.categoria) - CATS.indexOf(ib.categoria)) || (ia.nombre || a).localeCompare(ib.nombre || b, "es"); })
         .forEach(k => { const ins = S.insumos[k] || {nombre:k}; const q = cantCompra(ins, tot[k].total); const real = g.porIns[k], f = restante(g, k, tot[k].total), cf = Math.round(costoCompra(ins, f)), c = Math.round((real || 0) + cf);
           totalCosto += c; totalReal += real || 0; totalFalta += cf;
-          compras.push([CAT_LABEL[ins.categoria] || "", cap(ins.nombre), q.n, q.u, ins.donde || "", real != null ? (f ? "parcial" : "sí") : tengo[k] ? "sí" : "", tienePrecio(ins) ? ins.precio : "", tienePrecio(ins) ? uPrecio(ins) : "", real != null ? Math.round(real) : "", f ? fmtQty(ins, f) : "-", f ? (tienePrecio(ins) || planCompra(ins, f) ? cf : "sin precio") : "", c, ins.fuente || ""]); });
+          compras.push([CAT_LABEL[ins.categoria] || "", cap(ins.nombre), q.n, q.u, ins.donde || "", real != null ? (f ? "parcial" : "sí") : tengo[k] ? "sí" : "", tienePrecio(ins) ? ins.precio : "", tienePrecio(ins) ? uPrecio(ins) : "", real != null ? Math.round(real) : "", f ? fmtQty(ins, f) : "-", f ? (tienePrecio(ins) || planCompra(ins, f) ? cf : "sin precio") : "", c, ins.fuente || "", (FRESCOS.includes(ins.categoria) || esFrio(ins)) ? (esFrio(ins) ? "Frío: " : "") + usos(tot[k]).join(" · ") : ""]); });
       const otros = g.total - totalReal;
       if (otros > 0.5) compras.push(["Otros", "Gastos de tickets fuera de la lista (ver hoja Gastos reales)", "", "", "", "sí", "", "", Math.round(otros), "-", "", Math.round(otros), ""]);
       compras.push([], ["", "YA GASTADO (tickets)", "", "", "", "", "", "", Math.round(g.total), "", "", "", ""],
         ["", "FALTA COMPRAR (estimado)", "", "", "", "", "", "", "", "", Math.round(totalFalta), "", ""],
         ["", g.total ? "PRESUPUESTO FINAL DE COMPRAS" : "PRESUPUESTO TOTAL", "", "", "", "", "", "", "", "", "", Math.round(totalCosto + Math.max(0, otros)), ""]);
       if (g.aparte) compras.push([], ["", "Aparte (no suma): gastos personales en los tickets, ver hoja Gastos reales", "", "", "", "", "", "", Math.round(g.aparte), "", "", "", ""]);
-      add("Compras", compras, [16,30,10,12,16,10,10,10,13,14,14,13,50]);
+      add("Compras", compras, [16,30,10,12,16,10,10,10,13,14,14,13,50,60]);
       if ((e.gastos || []).length){
         const gr = [["Fecha","Lugar","Renglón del ticket","Importe","Va a (ingrediente de la app)","Nota del ticket"]];
         const r2 = n => Math.round((Number(n) || 0) * 100) / 100, apartes = {};
@@ -647,6 +647,14 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
       <p class="note">Lo comprado cuenta con el precio real del ticket y lo que falta se sigue estimando: así el presupuesto final se va ajustando. Tocá un ticket para ver el detalle.</p>
     </section>`;
   }
+  // cuándo se usa cada insumo: las comidas del menú en el orden del evento, para comprar lo fresco a tiempo
+  const FRESCOS = ["Carnes","Lacteos","Verduleria","Panaderia"];
+  const esFrio = ins => !!ins && (ins.categoria === "Carnes" || ins.categoria === "Lacteos" || ins.frio === true);
+  function usos(o){ const s = []; (o?.por || []).forEach(x => { if (x.plato === "Extras del evento" || x.plato === "Limpieza y descartables") return; const c = (x.comida || "").trim(); if (c && !s.includes(c)) s.push(c); }); return s; }
+  function usosTxt(o, max){ const s = usos(o); if (!s.length) return ""; return s.length > max ? s.slice(0, max).join(" · ") + ` y ${s.length - max} más` : s.join(" · "); }
+  function ordenComidas(e){ const m = {}; (e?.platos || []).forEach((p, i) => { const c = (p.comida || "").trim(); if (c && !(c in m)) m[c] = i; }); return m; }
+  const primerUso = (o, orden) => { const s = usos(o); return s.length ? Math.min(...s.map(c => c in orden ? orden[c] : 1e9)) : 1e9; };
+
   function renderCompras(v){
     const e = ev();
     if (!e){ v.innerHTML = '<div class="empty">Creá un evento y armá su menú para ver qué comprar.</div>'; return; }
@@ -656,7 +664,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
     const byCat = {};
     keys.forEach(k => { const ins = S.insumos[k] || {nombre:k, categoria:"Almacen", unidad:"g"}; const c = CATS.includes(ins.categoria) ? ins.categoria : "Almacen"; (byCat[c] = byCat[c] || []).push(k); });
     const pend = keys.filter(k => !tengo[k]).length;
-    const pTot = presupuesto(e), pFal = presupuesto(e, true), g = gastosEv(e);
+    const pTot = presupuesto(e), pFal = presupuesto(e, true), g = gastosEv(e), orden = ordenComidas(e);
     v.className = "group";
     v.innerHTML = `
       <div class="stats">
@@ -675,7 +683,8 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
         <div class="chips"><button class="btn ghost sm" id="copy">Copiar lista</button><button class="btn ghost sm xlsBtn">Descargar Excel</button></div>
       </div>
       ${CATS.filter(c => byCat[c]).map(c => {
-        const list = byCat[c].filter(k => !S.faltan || !tengo[k]).sort((a, b) => (S.insumos[a]?.nombre || a).localeCompare(S.insumos[b]?.nombre || b, "es"));
+        const porNombre = (a, b) => (S.insumos[a]?.nombre || a).localeCompare(S.insumos[b]?.nombre || b, "es");
+        const list = byCat[c].filter(k => !S.faltan || !tengo[k]).sort(c === "Carnes" || c === "Lacteos" ? (a, b) => (primerUso(tot[a], orden) - primerUso(tot[b], orden)) || porNombre(a, b) : porNombre);
         if (!list.length) return "";
         const sub = list.reduce((s, k) => s + costoIns(S.insumos[k], k, tot[k].total, g), 0);
         return `<section class="group"><div class="ghead"><span class="eyebrow">${CAT_LABEL[c]}</span><span class="note">${list.length} · ${money(sub)}</span></div>
@@ -686,6 +695,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
                 <div class="name">${esc(cap(ins.nombre))}</div>
                 ${ins.donde || planCompra(ins, o.total) ? `<div class="sub">${esc([ins.donde, g.porIns[k] == null ? (planCompra(ins, o.total) || {}).texto : ""].filter(Boolean).join(" · "))}</div>` : ""}
                 ${g.porIns[k] != null ? `<div class="sub">${esc(compradoTxt(ins, k, o.total, g))}</div>` : ""}
+                ${(FRESCOS.includes(c) || esFrio(ins)) && usos(o).length ? `<div class="sub uso">${esFrio(ins) ? "❄️ " : "📅 "}Se usa: ${esc(usosTxt(o, esFrio(ins) ? 8 : 3))}</div>` : ""}
               </button>
               <div class="qty">${o.total ? esc(fmtQty(ins, o.total)) : '<span class="pill warn">a criterio</span>'}${o.total ? `<div class="sub">${tienePrecio(ins) || g.porIns[k] != null ? esc(money(costoIns(ins, k, o.total, g))) : '<span class="pill warn">sin precio</span>'}</div>` : ""}</div>
             </div>
@@ -709,7 +719,7 @@ nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent
       CATS.filter(c => byCat[c]).forEach(c => {
         const list = byCat[c].filter(k => !tengo[k] && tot[k].total > 0); if (!list.length) return;
         lines.push("", "*" + CAT_LABEL[c] + "*");
-        list.sort((a, b) => (S.insumos[a]?.nombre || a).localeCompare(S.insumos[b]?.nombre || b, "es")).forEach(k => lines.push("- " + cap(S.insumos[k]?.nombre || k) + ": " + fmtQty(S.insumos[k], tot[k].total)));
+        list.sort((a, b) => (S.insumos[a]?.nombre || a).localeCompare(S.insumos[b]?.nombre || b, "es")).forEach(k => lines.push("- " + cap(S.insumos[k]?.nombre || k) + ": " + fmtQty(S.insumos[k], tot[k].total) + (esFrio(S.insumos[k]) && usos(tot[k]).length ? " (para " + usosTxt(tot[k], 8) + ")" : "")));
       });
       const text = lines.join("\n");
       try { await navigator.clipboard.writeText(text); toast("Lista copiada"); }
