@@ -55,6 +55,9 @@ h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .price.c .k{color:var(--meat)} .price.v .k{color:var(--veg)}
 .price .n{font-family:var(--display);font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
 .price .s{color:var(--muted);font-size:14px}
+.price .old{font-size:18px;color:var(--muted);font-weight:400;margin-right:4px}
+.ahorro{display:inline-block;margin:6px 0 4px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
+.opt .ahorro{display:table;margin:4px 0 0}
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;border:1px solid transparent;cursor:pointer;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-family:inherit}
 .btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
@@ -123,10 +126,10 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n">$240.000</div><div class="s">Todas las comidas y postres</div></div>
-      <div class="price v"><div class="k">Menú completo veggie</div><div class="n">$210.000</div><div class="s">Todas las comidas y postres</div></div>
+      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$283.000</s> $240.000</div><div class="ahorro">Ahorrás $43.000 (15%)</div><div class="s">Todas las comidas y postres</div></div>
+      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="ahorro">Ahorrás $38.000 (15%)</div><div class="s">Todas las comidas y postres</div></div>
     </div>
-    <p class="sub">También podés elegir solo algunas comidas sueltas.</p>
+    <p class="sub">Con el menú completo ahorrás un 15% frente a comprar todas las comidas sueltas. También podés elegir solo algunas.</p>
     <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
   </header>
 
@@ -146,8 +149,8 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 
       <div class="field"><span class="q">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro</span><span class="p">$240.000</span></label>
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie</span><span class="p">$210.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">Ahorrás $43.000 (15%)</small></span><span class="p">$240.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">Ahorrás $38.000 (15%)</small></span><span class="p">$210.000</span></label>
           <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
         </div>
       </div>
