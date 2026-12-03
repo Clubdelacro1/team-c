@@ -58,6 +58,7 @@ h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .price .old{font-size:18px;color:var(--muted);font-weight:400;margin-right:4px}
 .ahorro{display:inline-block;margin:6px 0 4px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
 .opt .ahorro{display:table;margin:4px 0 0}
+.promo{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:14px}
 .cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;padding:12px 18px;font-weight:800;font-size:16px;border:1px solid transparent;cursor:pointer;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-family:inherit}
 .btn.ghost{background:var(--panel);border-color:var(--line);color:var(--ink)}
@@ -126,10 +127,10 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$283.000</s> $240.000</div><div class="ahorro">Ahorrás $43.000 (15%)</div><div class="s">Todas las comidas y postres</div></div>
-      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="ahorro">Ahorrás $38.000 (15%)</div><div class="s">Todas las comidas y postres</div></div>
+      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$283.000</s> $240.000</div><div class="ahorro">Ahorrás $43.000 (15%)</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="ahorro">Ahorrás $38.000 (15%)</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
-    <p class="sub">Con el menú completo ahorrás un 15% frente a comprar todas las comidas sueltas. También podés elegir solo algunas.</p>
+    <p class="sub">🎁 <strong>Promo:</strong> con el menú completo ahorrás un 15% frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
     <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
   </header>
 
@@ -152,6 +153,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
           <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">Ahorrás $43.000 (15%)</small></span><span class="p">$240.000</span></label>
           <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">Ahorrás $38.000 (15%)</small></span><span class="p">$210.000</span></label>
           <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
+          <p class="hint promo">🎁 El precio promocional del menú completo vale para quienes reserven y se inscriban hasta el <strong>1 de enero de 2027</strong>.</p>
         </div>
       </div>
 
@@ -216,8 +218,7 @@ const DIAS = [
     alm: [ { t: "t", n: "Pastel veggie gratinado, con verduras salteadas, ensaladas y salsas", p: P.veg, i: "quinoa, garbanzos, berenjena, morrón, cebolla, puerro, huevo, queso y castañas de cajú. Con ensalada de lechuga, rúcula, repollo y tomate" } ],
     cena: [
       { t: "c", n: "Pollo al horno con papas y ensalada", p: P.carne, i: "pata muslo al horno con pimentón, papas y " + ENS },
-      { t: "v", n: "Fideos de arroz con tofu y verduras", p: P.veg, i: "fideos de arroz, tofu, berenjena, morrón, cebolla, salsa de soja y curry" } ],
-    postre: "Chocotorta" },
+      { t: "v", n: "Fideos de arroz con tofu y verduras", p: P.veg, i: "fideos de arroz, tofu, berenjena, morrón, cebolla, salsa de soja y curry" } ] },
   { dia: "Lunes 11", corto: "Lun 11", des: true,
     alm: [ { t: "t", n: "Fainá rellena de verduras + hummus de girasol, ensalada y salsita", p: P.veg, i: "harina de garbanzo, puerro, verdeo, zanahoria, zuccini, hummus de girasol, huevo y arroz. Con ensalada de lechuga, rúcula, repollo, tomate y remolacha" } ],
     cena: [
@@ -229,8 +230,7 @@ const DIAS = [
       { t: "v", n: "Ensalada fresh de quinoa con tofu", p: P.veg, i: "quinoa, tofu, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" } ],
     cena: [
       { t: "c", n: "Asado full con ensaladas y papa", p: P.asado, i: "asado, vacío y chorizo, con papas y " + ENS },
-      { t: "v", n: "Medallones veggie con ensaladas y papa", p: P.veg, i: "medallones veggie, papas y " + ENS } ],
-    postre: "Brownie" },
+      { t: "v", n: "Medallones veggie con ensaladas y papa", p: P.veg, i: "medallones veggie, papas y " + ENS } ] },
   { dia: "Miércoles 13", corto: "Mié 13", des: true,
     alm: [ { t: "t", n: "Ensalada de pastas con salsa de nuez y huevo", p: P.veg, i: "pasta tirabuzón, acelga o espinaca, rúcula, repollo, tomate, zanahoria, nueces y huevo, con aceite de oliva y aceto" } ],
     cena: [ { t: "t", n: "Pizzas para todes", p: P.veg, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula" } ] },
@@ -240,8 +240,7 @@ const DIAS = [
       { t: "v", n: "Risotto de hongos veggie", p: P.veg, i: "arroz yamaní, hongos de pino, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" } ],
     cena: [
       { t: "c", n: "Sándwich full carnívoro y ensaladas", p: P.carne, i: "pan, carne desmechada con cebolla y morrón, lechuga y tomate" },
-      { t: "v", n: "Sándwich full veggie y ensaladas", p: P.veg, i: "pan, hongos portobello, berenjena, zuccini, cebolla y morrón, lechuga y tomate" } ],
-    postre: "Crumble de manzana" },
+      { t: "v", n: "Sándwich full veggie y ensaladas", p: P.veg, i: "pan, hongos portobello, berenjena, zuccini, cebolla y morrón, lechuga y tomate" } ] },
   { dia: "Viernes 15", corto: "Vie 15", des: true,
     alm: [
       { t: "c", n: "Milanesas de carne con papas y ensaladas", p: P.carne, i: "milanesas de carne, puré de papa y ensalada de lechuga, rúcula, repollo y tomate" },
@@ -258,7 +257,7 @@ document.getElementById("days").innerHTML = DIAS.map((d, k) => {
   const partes = [];
   if (d.des) partes.push(`<div class="meal"><h4>Desayuno</h4>${dishHtml({ t: "t", n: DES.n, i: DES.i })}</div>`);
   if (d.alm) partes.push(`<div class="meal"><h4>Almuerzo</h4>${d.alm.map(dishHtml).join("")}</div>`);
-  if (d.cena) partes.push(`<div class="meal"><h4>Cena</h4>${d.cena.map(dishHtml).join("")}${d.postre ? `<div class="dessert">🍰 <b>Postre:</b> ${esc(d.postre)}</div>` : ""}</div>`);
+  if (d.cena) partes.push(`<div class="meal"><h4>Cena</h4>${d.cena.map(dishHtml).join("")}</div>`);
   const hint = [d.des && "desayuno", d.alm && "almuerzo", d.cena && "cena"].filter(Boolean).join(", ");
   return `<details class="day"${k === 0 ? " open" : ""}><summary><div><h3>${d.dia}</h3><div class="hint">${hint}</div></div></summary>${partes.join("")}</details>`;
 }).join("");
