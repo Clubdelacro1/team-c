@@ -127,10 +127,10 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$283.000</s> $240.000</div><div class="ahorro">Ahorrás $43.000 (15%)</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="ahorro">Ahorrás $46.000 (16%)</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
       <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="ahorro">Ahorrás $38.000 (15%)</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
-    <p class="sub">🎁 <strong>Promo:</strong> con el menú completo ahorrás un 15% frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
+    <p class="sub">🎁 <strong>Promo:</strong> con el menú completo ahorrás entre un 15% y un 16% frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
     <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
   </header>
 
@@ -150,7 +150,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 
       <div class="field"><span class="q">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">Ahorrás $43.000 (15%)</small></span><span class="p">$240.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">Ahorrás $46.000 (16%)</small></span><span class="p">$240.000</span></label>
           <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">Ahorrás $38.000 (15%)</small></span><span class="p">$210.000</span></label>
           <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
           <p class="hint promo">🎁 El precio promocional del menú completo vale para quienes reserven y se inscriban hasta el <strong>1 de enero de 2027</strong>.</p>
@@ -206,7 +206,8 @@ const DIAS = [
       { t: "v", n: "Guiso de lentejas veggie", p: P.veg, i: "lentejas, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto" } ] },
   { dia: "Viernes 8", corto: "Vie 8", des: true,
     alm: [ { t: "t", n: "Variedad de tartas con ensaladas", p: P.veg, i: "tartas de jamón y queso, de verduras (acelga o espinaca), de choclo y de cebolla y queso. Con " + ENS } ],
-    cena: [ { t: "t", n: "Milhojas de papas con ensalada y salsas", p: P.veg, i: "papa, crema de leche, queso, manteca y nuez moscada. Con " + ENS } ] },
+    cena: [ { t: "c", n: "Polenta con magias con carne", p: P.carne, i: "polenta con salsa de tomate y carne picada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo" },
+      { t: "v", n: "Polenta con magias veggie", p: P.veg, i: "polenta con salsa de tomate y soja texturizada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo" } ] },
   { dia: "Sábado 9", corto: "Sáb 9", des: true,
     alm: [
       { t: "c", n: "Barbacoa de cerdo con arroz y ensalada", p: P.carne, i: "cerdo desmechado en salsa barbacoa, arroz blanco, ensalada de lechuga, rúcula, repollo y tomate" },
