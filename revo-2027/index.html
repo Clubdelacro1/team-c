@@ -43,7 +43,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header.hero{padding:40px 0 24px}
+.langbar{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding-top:14px}
+.langlbl{font-size:14px;font-weight:800;color:var(--muted);margin-right:2px}
+.langbar a{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
+.langbar a[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.langbar svg{width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0002;flex:none}
+header.hero{padding:16px 0 24px}
 .eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .lead{color:var(--muted);margin:12px 0 0;font-size:17px}
@@ -93,13 +98,12 @@ section > h2{font-size:28px}
 .dish.c .tag{color:var(--meat)} .dish.v .tag{color:var(--veg)} .dish.t .tag{color:var(--all)}
 .ing{font-size:14px;color:var(--muted);margin-top:4px}
 .ing b{color:var(--ink);font-weight:700}
-.dessert{font-size:14px;margin-top:4px}
 form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
 .field{margin-bottom:20px}
 .field > label,.field > .q{display:block;font-weight:800;margin-bottom:6px}
 .req{color:var(--accent)}
 .help{font-size:14px;color:var(--muted);margin:-2px 0 8px}
-input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 textarea{min-height:80px;resize:vertical}
 .opts{display:grid;gap:8px}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
@@ -118,7 +122,6 @@ textarea{min-height:80px;resize:vertical}
 .total{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-weight:800;margin:8px 0 20px}
 .total .n{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
 .pay{background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-bottom:20px}
-.pay .alias{font-family:var(--display);font-size:24px;font-weight:700}
 .wa{display:flex;gap:8px;flex-wrap:wrap}
 .done .wa{justify-content:center;margin:6px 0 10px}
 .btn.wab{background:#25D366;color:#fff;font-size:15px;padding:10px 14px}
@@ -132,96 +135,102 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 </head>
 <body>
 <div class="wrap">
+  <!-- Idioma: los textos en inglés están en data-en (y data-en-ph para los placeholders). Las opciones que se mandan a la planilla quedan siempre en castellano. -->
+  <nav class="langbar" aria-label="Idioma / Language">
+    <span class="langlbl" data-en="Language">Idioma</span>
+    <a href="./" id="langEs" lang="es" title="Español" aria-label="Español"><svg viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="6" fill="#74ACDF"/><rect y="2" width="9" height="2" fill="#fff"/><circle cx="4.5" cy="3" r=".55" fill="#F6B40E"/></svg></a>
+    <a href="./?lang=en" id="langEn" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></a>
+  </nav>
   <header class="hero">
-    <div class="eyebrow">Servicio de cocina</div>
+    <div class="eyebrow" data-en="Kitchen service">Servicio de cocina</div>
     <h1>La Revo 2027 · El Campito</h1>
-    <p class="lead">Comida casera, rica y hecha con amor para los 9 días del encuentro. Mirá el menú de cada día, con sus ingredientes, y anotate abajo.</p>
+    <p class="lead" data-en="Homemade, tasty food cooked with love for the 9 days of the gathering. Check each day's menu and ingredients, and sign up below.">Comida casera, rica y hecha con amor para los 9 días del encuentro. Mirá el menú de cada día, con sus ingredientes, y anotate abajo.</p>
     <div class="facts">
-      <span class="chip">📅 Jueves 7 al viernes 15 de enero</span>
-      <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
+      <span class="chip" data-en="📅 Thursday January 7 to Friday January 15">📅 Jueves 7 al viernes 15 de enero</span>
+      <span class="chip" data-en="🍽️ 8 breakfasts, 8 lunches and 8 dinners">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="fx">US$150 · €145</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
-      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price c"><div class="k" data-en="Full meat menu">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="fx">US$150 · €145</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price v"><div class="k" data-en="Full veggie menu">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
-    <p class="sub">🎁 <strong>Promo:</strong> con el menú completo tenés un 15% de descuento frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
-    <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu" id="verMenu" aria-expanded="false" aria-controls="menu">Ver el menú</a></div>
+    <p class="sub" data-en="🎁 <strong>Offer:</strong> the full menu is 15% cheaper than buying every meal separately. <strong>Valid for everyone who books and signs up by January 1, 2027.</strong> You can also choose just some meals. Prices are in Argentine pesos ($), US dollars (US$) and euros (€).">🎁 <strong>Promo:</strong> con el menú completo tenés un 15% de descuento frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
+    <div class="cta"><a class="btn" href="#inscripcion" data-en="Sign me up">Anotarme</a><a class="btn ghost" href="#menu" id="verMenu" aria-expanded="false" aria-controls="menu">Ver el menú</a></div>
   </header>
 
   <section id="menu">
-    <h2>Menú día por día</h2>
-    <p class="sub">Tocá cada día para ver los platos y sus ingredientes principales.</p>
-    <div class="legend"><span><i class="dot" style="background:var(--meat)"></i>Carnívoro</span><span><i class="dot" style="background:var(--veg)"></i>Veggie</span><span><i class="dot" style="background:var(--all)"></i>Para todos</span></div>
+    <h2 data-en="Menu, day by day">Menú día por día</h2>
+    <p class="sub" data-en="Tap each day to see the dishes and their main ingredients.">Tocá cada día para ver los platos y sus ingredientes principales.</p>
+    <div class="legend"><span><i class="dot" style="background:var(--meat)"></i><span data-en="Meat">Carnívoro</span></span><span><i class="dot" style="background:var(--veg)"></i>Veggie</span><span><i class="dot" style="background:var(--all)"></i><span data-en="For everyone">Para todos</span></span></div>
     <div id="days"></div>
   </section>
 
   <section id="inscripcion">
-    <h2>Inscripción</h2>
-    <p class="sub">Completá tus datos y elegí tu menú. Los campos con <span class="req">*</span> son obligatorios.</p>
+    <h2 data-en="Sign up">Inscripción</h2>
+    <p class="sub" data-en="Fill in your details and choose your menu. Fields marked with <span class='req'>*</span> are required.">Completá tus datos y elegí tu menú. Los campos con <span class="req">*</span> son obligatorios.</p>
     <form id="f" novalidate>
-      <div class="field"><label for="nombre">Nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="tel">Número de teléfono (WhatsApp) <span class="req">*</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Con código de país si sos de afuera" required></div>
-      <div class="field"><label for="email">Tu mail <span class="req">*</span></label><p class="help">Te mandamos la confirmación con los datos para pagar.</p><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="nombre" data-en="Full name <span class='req'>*</span>">Nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="tel" data-en="Phone number (WhatsApp) <span class='req'>*</span>">Número de teléfono (WhatsApp) <span class="req">*</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Con código de país si sos de afuera" data-en-ph="Include your country code" required></div>
+      <div class="field"><label for="email" data-en="Your email <span class='req'>*</span>">Tu mail <span class="req">*</span></label><p class="help" data-en="We'll send you a confirmation with the payment details.">Te mandamos la confirmación con los datos para pagar.</p><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
 
-      <div class="field"><span class="q">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
+      <div class="field"><span class="q" data-en="Which service would you like? <span class='req'>*</span>">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">15% de descuento</small></span><span class="p">$240.000<small class="fxs">US$150 · €145</small></span></label>
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">15% de descuento</small></span><span class="p">$210.000<small class="fxs">US$135 · €125</small></span></label>
-          <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
-          <p class="hint promo">🎁 El precio promocional del menú completo vale para quienes reserven y se inscriban hasta el <strong>1 de enero de 2027</strong>.</p>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t"><span data-en="Full meat menu">Menú completo carnívoro</span><small class="ahorro" data-en="15% off">15% de descuento</small></span><span class="p">$240.000<small class="fxs">US$150 · €145</small></span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t"><span data-en="Full veggie menu">Menú completo veggie</span><small class="ahorro" data-en="15% off">15% de descuento</small></span><span class="p">$210.000<small class="fxs">US$135 · €125</small></span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t" data-en="Just some meals (choose them below)">Solo algunas comidas (elegilas abajo)</span></label>
+          <p class="hint promo" data-en="🎁 The full-menu offer is valid for everyone who books and signs up by <strong>January 1, 2027</strong>.">🎁 El precio promocional del menú completo vale para quienes reserven y se inscriban hasta el <strong>1 de enero de 2027</strong>.</p>
         </div>
       </div>
 
       <div class="pick" id="pick">
-        <fieldset id="pDes"><legend>Desayunos</legend></fieldset>
-        <fieldset id="pAlm"><legend>Almuerzos</legend></fieldset>
-        <fieldset id="pCen"><legend>Cenas</legend></fieldset>
-        <div class="total"><span>Total de tus comidas</span><span class="n" id="tot">$0</span></div>
+        <fieldset id="pDes"><legend data-en="Breakfasts">Desayunos</legend></fieldset>
+        <fieldset id="pAlm"><legend data-en="Lunches">Almuerzos</legend></fieldset>
+        <fieldset id="pCen"><legend data-en="Dinners">Cenas</legend></fieldset>
+        <div class="total"><span data-en="Your meals total">Total de tus comidas</span><span class="n" id="tot">$0</span></div>
       </div>
 
-      <div class="field"><span class="q">¿Tenés alguna preferencia alimentaria? <span class="req">*</span></span>
+      <div class="field"><span class="q" data-en="Any dietary preference? <span class='req'>*</span>">¿Tenés alguna preferencia alimentaria? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="pref" value="Como de todo"><span class="t">Como de todo</span></label>
-          <label class="opt"><input type="radio" name="pref" value="Sí, vegetariano"><span class="t">Sí, vegetariano</span></label>
-          <label class="opt"><input type="radio" name="pref" value="Sí, vegano"><span class="t">Sí, vegano</span></label>
-          <label class="opt"><input type="radio" name="pref" value="Otra"><span class="t">Otra (contanos abajo)</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Como de todo"><span class="t" data-en="I eat everything">Como de todo</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Sí, vegetariano"><span class="t" data-en="Yes, vegetarian">Sí, vegetariano</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Sí, vegano"><span class="t" data-en="Yes, vegan">Sí, vegano</span></label>
+          <label class="opt"><input type="radio" name="pref" value="Otra"><span class="t" data-en="Other (tell us below)">Otra (contanos abajo)</span></label>
         </div>
       </div>
-      <div class="field"><label for="fav">¿Cuál es tu comida favorita, o algo que no podría faltar? 😝</label><input id="fav" name="fav" type="text"></div>
-      <div class="field"><label for="alergia">¿Sos alérgicx a algún alimento, o hay algo que nos quieras contar?</label><p class="help">Si es así, el primer día acercate a la cocina así sabemos quién sos y te guardamos tu plato.</p><textarea id="alergia" name="alergia"></textarea></div>
+      <div class="field"><label for="fav" data-en="What's your favourite food, or something you can't live without? 😝">¿Cuál es tu comida favorita, o algo que no podría faltar? 😝</label><input id="fav" name="fav" type="text"></div>
+      <div class="field"><label for="alergia" data-en="Are you allergic to any food, or is there anything else you'd like to tell us?">¿Sos alérgicx a algún alimento, o hay algo que nos quieras contar?</label><p class="help" data-en="If so, come by the kitchen on the first day so we know who you are and can save your plate.">Si es así, el primer día acercate a la cocina así sabemos quién sos y te guardamos tu plato.</p><textarea id="alergia" name="alergia"></textarea></div>
 
-      <div class="field"><span class="q">¿Cómo abonás? <span class="req">*</span></span>
-        <p class="help">¿Pagás con Wise? Elegí dólares o euros.</p>
+      <div class="field"><span class="q" data-en="How will you pay? <span class='req'>*</span>">¿Cómo abonás? <span class="req">*</span></span>
+        <p class="help" data-en="Paying with Wise? Choose dollars or euros.">¿Pagás con Wise? Elegí dólares o euros.</p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="pago" value="Transferencia en pesos (alias ferlucino)"><span class="t">💸 Transferencia en pesos (alias ferlucino)</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Transferencia en dólares (Prex)"><span class="t">💵 Transferencia en dólares (Prex)</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Transferencia en euros (cuenta en Francia)"><span class="t">💶 Transferencia en euros (cuenta en Francia)</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t">💴 Solo puedo pagar en efectivo</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Otra (intercambio o voluntariado)"><span class="t">🤝 Otra (intercambio o voluntariado)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en pesos (alias ferlucino)"><span class="t" data-en="💸 Bank transfer in Argentine pesos (alias ferlucino)">💸 Transferencia en pesos (alias ferlucino)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en dólares (Prex)"><span class="t" data-en="💵 Transfer in US dollars (Prex)">💵 Transferencia en dólares (Prex)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en euros (cuenta en Francia)"><span class="t" data-en="💶 Transfer in euros (French bank account)">💶 Transferencia en euros (cuenta en Francia)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t" data-en="💴 I can only pay in cash">💴 Solo puedo pagar en efectivo</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Otra (intercambio o voluntariado)"><span class="t" data-en="🤝 Other (exchange or volunteering)">🤝 Otra (intercambio o voluntariado)</span></label>
         </div>
-        <div id="otraBox" hidden style="margin-top:10px"><label for="pagoOtra" class="help">Contanos cuál <span class="req">*</span></label><input id="pagoOtra" name="pagoOtra" type="text" placeholder="Por ejemplo: ayudo en la cocina, intercambio por…"></div>
+        <div id="otraBox" hidden style="margin-top:10px"><label for="pagoOtra" class="help" data-en="Tell us which <span class='req'>*</span>">Contanos cuál <span class="req">*</span></label><input id="pagoOtra" name="pagoOtra" type="text" placeholder="Por ejemplo: ayudo en la cocina, intercambio por…" data-en-ph="For example: I help in the kitchen, I exchange it for…"></div>
       </div>
 
-      <div class="field" id="cuotasField" hidden><span class="q">¿En cuántos pagos? <span class="req">*</span></span>
+      <div class="field" id="cuotasField" hidden><span class="q" data-en="In how many payments? <span class='req'>*</span>">¿En cuántos pagos? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="cuotas" value="Un solo pago"><span class="t">Un solo pago</span></label>
-          <label class="opt"><input type="radio" name="cuotas" value="Dos pagos"><span class="t">Dos pagos <small class="fxs">la mitad ahora y la otra mitad más adelante (la fecha la coordinamos por WhatsApp)</small></span></label>
+          <label class="opt"><input type="radio" name="cuotas" value="Un solo pago"><span class="t" data-en="One single payment">Un solo pago</span></label>
+          <label class="opt"><input type="radio" name="cuotas" value="Dos pagos"><span class="t" data-en="Two payments <small class='fxs'>half now and the other half later (we'll agree on the date by WhatsApp)</small>">Dos pagos <small class="fxs">la mitad ahora y la otra mitad más adelante (la fecha la coordinamos por WhatsApp)</small></span></label>
         </div>
       </div>
       <div class="pay" id="pay" hidden>
-        <div class="cur" data-cur="ars"><h4>💸 Pago en pesos</h4>
+        <div class="cur" data-cur="ars"><h4 data-en="💸 Payment in Argentine pesos">💸 Pago en pesos</h4>
         <dl><dt>Alias</dt><dd>ferlucino</dd></dl></div>
-        <div class="cur" data-cur="usd"><h4>💵 Pago en dólares</h4>
-        <dl><dt>Menú carnívoro</dt><dd>US$150</dd><dt>Menú veggie</dt><dd>US$135</dd><dt>Titular</dt><dd>Roberto Varela</dd><dt>Banco</dt><dd>Prex · Cuenta en dólares</dd><dt>CBU</dt><dd>3220001812007053630029</dd><dt>Alias</dt><dd>PREXUSD</dd><dt>N° de cuenta Prex</dt><dd>32398687</dd></dl></div>
-        <div class="cur" data-cur="eur"><h4>💶 Pago en euros</h4>
-        <dl><dt>Menú carnívoro</dt><dd>€145</dd><dt>Menú veggie</dt><dd>€125</dd><dt>Titular</dt><dd>M. Fernando Lucino</dd><dt>IBAN</dt><dd>FR76 3000 3002 6000 0505 5247 176</dd><dt>BIC/SWIFT</dt><dd>SOGEFRPP</dd><dt>RIB</dt><dd>30003 00260 00050552471 76</dd><dt>Banco</dt><dd>2 Av. du 11 Novembre, 64100 Bayonne (Francia)</dd></dl></div>
-        <div class="cur" data-cur="efe"><h4>💴 Pago en efectivo</h4><p class="help" style="margin:0">Recordá <b>traer el pago en efectivo el primer día del evento</b>. Porfa, ¿nos ayudarías con el cambio? Si podés, traé el monto justo 🙏. Cualquier consulta, estamos a disposición: Rober 11 2335-7818 · Fer 11 2409-5175.</p></div>
-        <div class="cur" data-cur="otra"><h4>🤝 Intercambio o voluntariado</h4><p class="help" style="margin:0">Escribile a Rober (11 2335-7818) o a Fer (11 2409-5175) por WhatsApp y lo charlan.</p></div>
-        <p class="help nota" id="comision">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>
+        <div class="cur" data-cur="usd"><h4 data-en="💵 Payment in US dollars">💵 Pago en dólares</h4>
+        <dl><dt data-en="Full meat menu">Menú carnívoro</dt><dd>US$150</dd><dt data-en="Full veggie menu">Menú veggie</dt><dd>US$135</dd><dt data-en="Account holder">Titular</dt><dd>Roberto Varela</dd><dt data-en="Bank">Banco</dt><dd data-en="Prex · US dollar account">Prex · Cuenta en dólares</dd><dt>CBU</dt><dd>3220001812007053630029</dd><dt>Alias</dt><dd>PREXUSD</dd><dt data-en="Prex account no.">N° de cuenta Prex</dt><dd>32398687</dd></dl></div>
+        <div class="cur" data-cur="eur"><h4 data-en="💶 Payment in euros">💶 Pago en euros</h4>
+        <dl><dt data-en="Full meat menu">Menú carnívoro</dt><dd>€145</dd><dt data-en="Full veggie menu">Menú veggie</dt><dd>€125</dd><dt data-en="Account holder">Titular</dt><dd>M. Fernando Lucino</dd><dt>IBAN</dt><dd>FR76 3000 3002 6000 0505 5247 176</dd><dt>BIC/SWIFT</dt><dd>SOGEFRPP</dd><dt>RIB</dt><dd>30003 00260 00050552471 76</dd><dt data-en="Bank">Banco</dt><dd data-en="2 Av. du 11 Novembre, 64100 Bayonne (France)">2 Av. du 11 Novembre, 64100 Bayonne (Francia)</dd></dl></div>
+        <div class="cur" data-cur="efe"><h4 data-en="💴 Cash payment">💴 Pago en efectivo</h4><p class="help" style="margin:0" data-en="Please remember to <b>bring your cash payment on the first day of the event</b>. Could you help us with the change? If you can, bring the exact amount 🙏. Any questions, we're here for you: Rober +54 9 11 2335-7818 · Fer +54 9 11 2409-5175.">Recordá <b>traer el pago en efectivo el primer día del evento</b>. Porfa, ¿nos ayudarías con el cambio? Si podés, traé el monto justo 🙏. Cualquier consulta, estamos a disposición: Rober 11 2335-7818 · Fer 11 2409-5175.</p></div>
+        <div class="cur" data-cur="otra"><h4 data-en="🤝 Exchange or volunteering">🤝 Intercambio o voluntariado</h4><p class="help" style="margin:0" data-en="Message Rober (+54 9 11 2335-7818) or Fer (+54 9 11 2409-5175) on WhatsApp and you'll work it out together.">Escribile a Rober (11 2335-7818) o a Fer (11 2409-5175) por WhatsApp y lo charlan.</p></div>
+        <p class="help nota" id="comision" data-en="⚠️ Transfer fees are paid by the sender.">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>
         <p class="help nota" id="cuotaNota" hidden></p>
-        <p class="help mailnote">📧 Te vamos a mandar un <b>mail de confirmación con estos mismos datos</b>, así los tenés a mano.</p>
-        <p class="help" style="margin:0 0 8px" id="waTexto">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p>
-        <div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div>
+        <p class="help mailnote" data-en="📧 We'll send you a <b>confirmation email with these same details</b>, so you have them at hand.">📧 Te vamos a mandar un <b>mail de confirmación con estos mismos datos</b>, así los tenés a mano.</p>
+        <p class="help" style="margin:0 0 8px" id="waTexto"></p>
+        <div class="wa" id="waBtns"></div>
       </div>
       <button class="btn" type="submit" id="send" style="width:100%">Enviar inscripción</button>
       <div id="out"></div>
@@ -234,79 +243,93 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 // Dónde se guardan las inscripciones (app web de Google que escribe en la planilla)
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbwpjQ1VytidVD2ygrGfgv6uKKqj9tC_VDhH_zpq6qlhYKeejC35T19t5fOLHWmrsxwW/exec";
 
+// ---- idioma: castellano (por defecto) o inglés con ?lang=en ----
+const LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "es";
+const T = (es, en) => LANG === "en" ? en : es;
+document.getElementById(LANG === "en" ? "langEn" : "langEs").setAttribute("aria-current", "true");
+if (LANG === "en") {
+  document.documentElement.lang = "en";
+  document.title = "La Revo 2027 Kitchen";
+  document.querySelectorAll("[data-en]").forEach(el => { el.innerHTML = el.dataset.en; });
+  document.querySelectorAll("[data-en-ph]").forEach(el => { el.placeholder = el.dataset.enPh; });
+}
+document.getElementById("send").textContent = T("Enviar inscripción", "Send my registration");
+
 const P = { des: 7000, veg: 12000, carne: 15000, asado: 20000 };
-const ENS = "ensalada de lechuga, rúcula, repollo, tomate y zanahoria";
-// tipo: c = carnívoro, v = veggie, t = para todos
+const ENS = T("ensalada de lechuga, rúcula, repollo, tomate y zanahoria", "lettuce, arugula, cabbage, tomato and carrot salad");
+// tipo: c = carnívoro, v = veggie, t = para todos · n/i en castellano (es lo que va a la planilla), en/ie en inglés
 const DIAS = [
-  { dia: "Jueves 7", corto: "Jue 7",
+  { dia: "Jueves 7", corto: "Jue 7", diaEn: "Thursday 7",
     cena: [
-      { t: "c", n: "Guiso de lentejas con carne", p: P.carne, i: "lentejas, carne para guiso, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto" },
-      { t: "v", n: "Guiso de lentejas veggie", p: P.veg, i: "lentejas, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto" } ] },
-  { dia: "Viernes 8", corto: "Vie 8", des: true,
-    alm: [ { t: "t", n: "Variedad de tartas con ensaladas", p: P.veg, i: "tartas de jamón y queso, de verduras (acelga o espinaca), de choclo y de cebolla y queso. Con " + ENS } ],
-    cena: [ { t: "c", n: "Polenta con magias con carne", p: P.carne, i: "polenta con salsa de tomate y carne picada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo" },
-      { t: "v", n: "Polenta con magias veggie", p: P.veg, i: "polenta con salsa de tomate y soja texturizada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo" } ] },
-  { dia: "Sábado 9", corto: "Sáb 9", des: true,
+      { t: "c", n: "Guiso de lentejas con carne", en: "Lentil stew with beef", p: P.carne, i: "lentejas, carne para guiso, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto", ie: "lentils, stewing beef, pumpkin, carrot, potato, bell pepper, onion, leek, spring onion, garlic, tomato sauce and a touch of red wine" },
+      { t: "v", n: "Guiso de lentejas veggie", en: "Veggie lentil stew", p: P.veg, i: "lentejas, calabaza, zanahoria, papa, morrón, cebolla, puerro, verdeo, ajo, salsa de tomate y un toque de vino tinto", ie: "lentils, pumpkin, carrot, potato, bell pepper, onion, leek, spring onion, garlic, tomato sauce and a touch of red wine" } ] },
+  { dia: "Viernes 8", corto: "Vie 8", diaEn: "Friday 8", des: true,
+    alm: [ { t: "t", n: "Variedad de tartas con ensaladas", en: "Assorted savoury pies with salads", p: P.veg, i: "tartas de jamón y queso, de verduras (acelga o espinaca), de choclo y de cebolla y queso. Con " + ENS, ie: "ham and cheese, greens (chard or spinach), sweetcorn, and onion and cheese pies. With " + ENS } ],
+    cena: [ { t: "c", n: "Polenta con magias con carne", en: "Loaded polenta with beef", p: P.carne, i: "polenta con salsa de tomate y carne picada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo", ie: "polenta with tomato sauce and minced beef, melted creamy cheese, arugula, basil, walnuts and garlic" },
+      { t: "v", n: "Polenta con magias veggie", en: "Loaded veggie polenta", p: P.veg, i: "polenta con salsa de tomate y soja texturizada, queso cremoso gratinado, rúcula, albahaca, nueces y ajo", ie: "polenta with tomato sauce and textured soy, melted creamy cheese, arugula, basil, walnuts and garlic" } ] },
+  { dia: "Sábado 9", corto: "Sáb 9", diaEn: "Saturday 9", des: true,
     alm: [
-      { t: "c", n: "Barbacoa de cerdo con arroz y ensalada", p: P.carne, i: "cerdo desmechado en salsa barbacoa, arroz blanco, ensalada de lechuga, rúcula, repollo y tomate" },
-      { t: "v", n: "Pastel de papa veggie con ensalada y salsita", p: P.veg, i: "puré de papa, relleno de lentejas y soja con calabaza, cebolla y morrón. Con ensalada de lechuga, rúcula y tomate" } ],
+      { t: "c", n: "Barbacoa de cerdo con arroz y ensalada", en: "BBQ pulled pork with rice and salad", p: P.carne, i: "cerdo desmechado en salsa barbacoa, arroz blanco, ensalada de lechuga, rúcula, repollo y tomate", ie: "pulled pork in barbecue sauce, white rice, lettuce, arugula, cabbage and tomato salad" },
+      { t: "v", n: "Pastel de papa veggie con ensalada y salsita", en: "Veggie shepherd's pie with salad and sauce", p: P.veg, i: "puré de papa, relleno de lentejas y soja con calabaza, cebolla y morrón. Con ensalada de lechuga, rúcula y tomate", ie: "mashed potato with a lentil and soy filling, pumpkin, onion and bell pepper. With lettuce, arugula and tomato salad" } ],
     cena: [
-      { t: "c", n: "Pastas con salsa boloñesa de carne", p: P.carne, i: "pasta integral, carne picada y soja, salsa de tomate, cebolla y ajo" },
-      { t: "v", n: "Pastas con salsa boloñesa veggie", p: P.veg, i: "pasta integral, soja y lentejas, salsa de tomate, zanahoria, morrón, cebolla y queso rallado" } ] },
-  { dia: "Domingo 10", corto: "Dom 10", des: true,
-    alm: [ { t: "t", n: "Pastel veggie gratinado, con verduras salteadas, ensaladas y salsas", p: P.veg, i: "quinoa, garbanzos, berenjena, morrón, cebolla, puerro, huevo, queso y castañas de cajú. Con ensalada de lechuga, rúcula, repollo y tomate" } ],
+      { t: "c", n: "Pastas con salsa boloñesa de carne", en: "Pasta with beef bolognese", p: P.carne, i: "pasta integral, carne picada y soja, salsa de tomate, cebolla y ajo", ie: "wholewheat pasta, minced beef and soy, tomato sauce, onion and garlic" },
+      { t: "v", n: "Pastas con salsa boloñesa veggie", en: "Pasta with veggie bolognese", p: P.veg, i: "pasta integral, soja y lentejas, salsa de tomate, zanahoria, morrón, cebolla y queso rallado", ie: "wholewheat pasta, soy and lentils, tomato sauce, carrot, bell pepper, onion and grated cheese" } ] },
+  { dia: "Domingo 10", corto: "Dom 10", diaEn: "Sunday 10", des: true,
+    alm: [ { t: "t", n: "Pastel veggie gratinado, con verduras salteadas, ensaladas y salsas", en: "Veggie gratin bake with sautéed vegetables, salads and sauces", p: P.veg, i: "quinoa, garbanzos, berenjena, morrón, cebolla, puerro, huevo, queso y castañas de cajú. Con ensalada de lechuga, rúcula, repollo y tomate", ie: "quinoa, chickpeas, aubergine, bell pepper, onion, leek, egg, cheese and cashews. With lettuce, arugula, cabbage and tomato salad" } ],
     cena: [
-      { t: "c", n: "Pollo al horno con papas y ensalada", p: P.carne, i: "pata muslo al horno con pimentón, papas y " + ENS },
-      { t: "v", n: "Fideos de arroz con tofu y verduras", p: P.veg, i: "fideos de arroz, tofu, berenjena, morrón, cebolla, salsa de soja y curry" } ] },
-  { dia: "Lunes 11", corto: "Lun 11", des: true,
-    alm: [ { t: "t", n: "Fainá rellena de verduras + hummus de girasol, ensalada y salsita", p: P.veg, i: "harina de garbanzo, puerro, verdeo, zanahoria, zuccini, hummus de girasol, huevo y arroz. Con ensalada de lechuga, rúcula, repollo, tomate y remolacha" } ],
+      { t: "c", n: "Pollo al horno con papas y ensalada", en: "Roast chicken with potatoes and salad", p: P.carne, i: "pata muslo al horno con pimentón, papas y " + ENS, ie: "roast chicken legs with paprika, potatoes and " + ENS },
+      { t: "v", n: "Fideos de arroz con tofu y verduras", en: "Rice noodles with tofu and vegetables", p: P.veg, i: "fideos de arroz, tofu, berenjena, morrón, cebolla, salsa de soja y curry", ie: "rice noodles, tofu, aubergine, bell pepper, onion, soy sauce and curry" } ] },
+  { dia: "Lunes 11", corto: "Lun 11", diaEn: "Monday 11", des: true,
+    alm: [ { t: "t", n: "Fainá rellena de verduras + hummus de girasol, ensalada y salsita", en: "Chickpea flatbread (fainá) filled with vegetables + sunflower hummus, salad and sauce", p: P.veg, i: "harina de garbanzo, puerro, verdeo, zanahoria, zuccini, hummus de girasol, huevo y arroz. Con ensalada de lechuga, rúcula, repollo, tomate y remolacha", ie: "chickpea flour, leek, spring onion, carrot, courgette, sunflower hummus, egg and rice. With lettuce, arugula, cabbage, tomato and beetroot salad" } ],
     cena: [
-      { t: "c", n: "Arepas con rellenos de carne y ensalada", p: P.carne, i: "arepas de harina de maíz, carne picada, porotos negros, garbanzos, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" },
-      { t: "v", n: "Arepas con rellenos veggie y ensalada", p: P.veg, i: "arepas de harina de maíz, soja, porotos negros, garbanzos, remolacha, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate" } ] },
-  { dia: "Martes 12", corto: "Mar 12", des: true,
+      { t: "c", n: "Arepas con rellenos de carne y ensalada", en: "Arepas with meat fillings and salad", p: P.carne, i: "arepas de harina de maíz, carne picada, porotos negros, garbanzos, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate", ie: "corn-flour arepas, minced beef, black beans, chickpeas, aubergine, courgette, bell pepper and carrot. Salad with cucumber, radish, lettuce, arugula and tomato" },
+      { t: "v", n: "Arepas con rellenos veggie y ensalada", en: "Arepas with veggie fillings and salad", p: P.veg, i: "arepas de harina de maíz, soja, porotos negros, garbanzos, remolacha, berenjena, zuccini, morrón y zanahoria. Ensalada con pepino, rabanito, lechuga, rúcula y tomate", ie: "corn-flour arepas, soy, black beans, chickpeas, beetroot, aubergine, courgette, bell pepper and carrot. Salad with cucumber, radish, lettuce, arugula and tomato" } ] },
+  { dia: "Martes 12", corto: "Mar 12", diaEn: "Tuesday 12", des: true,
     alm: [
-      { t: "c", n: "Ensalada fresh de quinoa con pollo", p: P.carne, i: "quinoa, pollo, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" },
-      { t: "v", n: "Ensalada fresh de quinoa con tofu", p: P.veg, i: "quinoa, tofu, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate" } ],
+      { t: "c", n: "Ensalada fresh de quinoa con pollo", en: "Fresh quinoa salad with chicken", p: P.carne, i: "quinoa, pollo, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate", ie: "quinoa, chicken, pumpkin, courgette, bell pepper, onion, egg and cashews, with leafy greens and tomato" },
+      { t: "v", n: "Ensalada fresh de quinoa con tofu", en: "Fresh quinoa salad with tofu", p: P.veg, i: "quinoa, tofu, calabaza, zuccini, morrón, cebolla, huevo y castañas de cajú, con hojas verdes y tomate", ie: "quinoa, tofu, pumpkin, courgette, bell pepper, onion, egg and cashews, with leafy greens and tomato" } ],
     cena: [
-      { t: "c", n: "Asado full con ensaladas y papa", p: P.asado, i: "asado, vacío y chorizo, con papas y " + ENS },
-      { t: "v", n: "Medallones veggie con ensaladas y papa", p: P.veg, i: "medallones veggie, papas y " + ENS } ] },
-  { dia: "Miércoles 13", corto: "Mié 13", des: true,
-    alm: [ { t: "t", n: "Ensalada de pastas con salsa de nuez y huevo", p: P.veg, i: "pasta tirabuzón, acelga o espinaca, rúcula, repollo, tomate, zanahoria, nueces y huevo, con aceite de oliva y aceto" } ],
-    cena: [ { t: "t", n: "Pizzas para todes", p: P.veg, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula" } ] },
-  { dia: "Jueves 14", corto: "Jue 14", des: true,
+      { t: "c", n: "Asado full con ensaladas y papa", en: "Full Argentine asado (barbecue) with salads and potatoes", p: P.asado, i: "asado, vacío y chorizo, con papas y " + ENS, ie: "beef ribs, flank steak (vacío) and chorizo sausage, with potatoes and " + ENS },
+      { t: "v", n: "Medallones veggie con ensaladas y papa", en: "Veggie patties with salads and potatoes", p: P.veg, i: "medallones veggie, papas y " + ENS, ie: "veggie patties, potatoes and " + ENS } ] },
+  { dia: "Miércoles 13", corto: "Mié 13", diaEn: "Wednesday 13", des: true,
+    alm: [ { t: "t", n: "Ensalada de pastas con salsa de nuez y huevo", en: "Pasta salad with walnut sauce and egg", p: P.veg, i: "pasta tirabuzón, acelga o espinaca, rúcula, repollo, tomate, zanahoria, nueces y huevo, con aceite de oliva y aceto", ie: "fusilli pasta, chard or spinach, arugula, cabbage, tomato, carrot, walnuts and egg, with olive oil and balsamic vinegar" } ],
+    cena: [ { t: "t", n: "Pizzas para todes", en: "Pizzas for everyone", p: P.veg, i: "masa casera, salsa de tomate, muzzarella, quesos, roquefort, cebolla, tomate y rúcula", ie: "homemade dough, tomato sauce, mozzarella, cheeses, blue cheese, onion, tomato and arugula" } ] },
+  { dia: "Jueves 14", corto: "Jue 14", diaEn: "Thursday 14", des: true,
     alm: [
-      { t: "c", n: "Risotto de hongos con pollo", p: P.carne, i: "arroz yamaní, hongos de pino, pollo, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" },
-      { t: "v", n: "Risotto de hongos veggie", p: P.veg, i: "arroz yamaní, hongos de pino, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan" } ],
+      { t: "c", n: "Risotto de hongos con pollo", en: "Mushroom risotto with chicken", p: P.carne, i: "arroz yamaní, hongos de pino, pollo, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan", ie: "brown rice, pine mushrooms, chicken, spring onion, onion, bell pepper, sun-dried tomatoes, white wine and plant-based cheese, with bread" },
+      { t: "v", n: "Risotto de hongos veggie", en: "Veggie mushroom risotto", p: P.veg, i: "arroz yamaní, hongos de pino, verdeo, cebolla, morrón, tomates secos, vino blanco y queso vegetal, con pan", ie: "brown rice, pine mushrooms, spring onion, onion, bell pepper, sun-dried tomatoes, white wine and plant-based cheese, with bread" } ],
     cena: [
-      { t: "c", n: "Sándwich full carnívoro y ensaladas", p: P.carne, i: "pan, carne desmechada con cebolla y morrón, lechuga y tomate" },
-      { t: "v", n: "Sándwich full veggie y ensaladas", p: P.veg, i: "pan, hongos portobello, berenjena, zuccini, cebolla y morrón, lechuga y tomate" } ] },
-  { dia: "Viernes 15", corto: "Vie 15", des: true,
+      { t: "c", n: "Sándwich full carnívoro y ensaladas", en: "Loaded meat sandwich and salads", p: P.carne, i: "pan, carne desmechada con cebolla y morrón, lechuga y tomate", ie: "bread, pulled beef with onion and bell pepper, lettuce and tomato" },
+      { t: "v", n: "Sándwich full veggie y ensaladas", en: "Loaded veggie sandwich and salads", p: P.veg, i: "pan, hongos portobello, berenjena, zuccini, cebolla y morrón, lechuga y tomate", ie: "bread, portobello mushrooms, aubergine, courgette, onion and bell pepper, lettuce and tomato" } ] },
+  { dia: "Viernes 15", corto: "Vie 15", diaEn: "Friday 15", des: true,
     alm: [
-      { t: "c", n: "Milanesas de carne con papas y ensaladas", p: P.carne, i: "milanesas de carne, puré de papa y ensalada de lechuga, rúcula, repollo y tomate" },
-      { t: "v", n: "Milanesas veggie con papas y ensaladas", p: P.veg, i: "milanesas de berenjena, puré de papa y ensalada de lechuga, rúcula, repollo y tomate" } ] }
+      { t: "c", n: "Milanesas de carne con papas y ensaladas", en: "Beef milanesas (breaded cutlets) with potatoes and salads", p: P.carne, i: "milanesas de carne, puré de papa y ensalada de lechuga, rúcula, repollo y tomate", ie: "breaded beef cutlets, mashed potato and lettuce, arugula, cabbage and tomato salad" },
+      { t: "v", n: "Milanesas veggie con papas y ensaladas", en: "Veggie milanesas (breaded cutlets) with potatoes and salads", p: P.veg, i: "milanesas de berenjena, puré de papa y ensalada de lechuga, rúcula, repollo y tomate", ie: "breaded aubergine cutlets, mashed potato and lettuce, arugula, cabbage and tomato salad" } ] }
 ];
-const DES = { n: "Desayuno", i: "café, té, leche y leche vegetal, frutas (banana, manzana, durazno), granola, chía pudding, pasta de maní, frutos secos, miel y huevo. Opción con tofu para veganos" };
-const TAG = { c: "Carnívoro", v: "Veggie", t: "Para todos" };
+const DES = { n: T("Desayuno", "Breakfast"), i: T("café, té, leche y leche vegetal, frutas (banana, manzana, durazno), granola, chía pudding, pasta de maní, frutos secos, miel y huevo. Opción con tofu para veganos", "coffee, tea, milk and plant-based milk, fruit (banana, apple, peach), granola, chia pudding, peanut butter, nuts, honey and eggs. Tofu option for vegans") };
+const TAG = { c: "Carnívoro", v: "Veggie", t: "Para todos" };            // va a la planilla
+const TAGV = { c: T("Carnívoro", "Meat"), v: "Veggie", t: T("Para todos", "For everyone") };  // se ve en pantalla
 const money = n => "$" + n.toLocaleString("es-AR");
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const nom = x => T(x.n, x.en || x.n), ingr = x => T(x.i, x.ie || x.i), diaV = d => T(d.dia, d.diaEn);
 
 // ---- menú ----
-const dishHtml = d => `<div class="dish ${d.t}"><div class="row"><span class="name">${esc(d.n)}</span><span class="tag">${TAG[d.t]}</span></div><div class="ing"><b>Lleva:</b> ${esc(d.i)}</div></div>`;
+const dishHtml = d => `<div class="dish ${d.t}"><div class="row"><span class="name">${esc(nom(d))}</span><span class="tag">${TAGV[d.t]}</span></div><div class="ing"><b>${T("Lleva:", "Ingredients:")}</b> ${esc(ingr(d))}</div></div>`;
 document.getElementById("days").innerHTML = DIAS.map((d, k) => {
   const partes = [];
-  if (d.des) partes.push(`<div class="meal"><h4>Desayuno</h4>${dishHtml({ t: "t", n: DES.n, i: DES.i })}</div>`);
-  if (d.alm) partes.push(`<div class="meal"><h4>Almuerzo</h4>${d.alm.map(dishHtml).join("")}</div>`);
-  if (d.cena) partes.push(`<div class="meal"><h4>Cena</h4>${d.cena.map(dishHtml).join("")}</div>`);
-  const hint = [d.des && "desayuno", d.alm && "almuerzo", d.cena && "cena"].filter(Boolean).join(", ");
-  return `<details class="day"${k === 0 ? " open" : ""}><summary><div><h3>${d.dia}</h3><div class="hint">${hint}</div></div></summary>${partes.join("")}</details>`;
+  if (d.des) partes.push(`<div class="meal"><h4>${T("Desayuno", "Breakfast")}</h4>${dishHtml({ t: "t", n: DES.n, i: DES.i })}</div>`);
+  if (d.alm) partes.push(`<div class="meal"><h4>${T("Almuerzo", "Lunch")}</h4>${d.alm.map(dishHtml).join("")}</div>`);
+  if (d.cena) partes.push(`<div class="meal"><h4>${T("Cena", "Dinner")}</h4>${d.cena.map(dishHtml).join("")}</div>`);
+  const hint = [d.des && T("desayuno", "breakfast"), d.alm && T("almuerzo", "lunch"), d.cena && T("cena", "dinner")].filter(Boolean).join(", ");
+  return `<details class="day"${k === 0 ? " open" : ""}><summary><div><h3>${diaV(d)}</h3><div class="hint">${hint}</div></div></summary>${partes.join("")}</details>`;
 }).join("");
 
-// ---- elegir comidas sueltas ----
+// ---- elegir comidas sueltas (el valor que va a la planilla queda en castellano) ----
 const opt = (grupo, val, txt, precio) => `<label class="opt"><input type="checkbox" name="${grupo}" value="${esc(val)}" data-p="${precio}"><span class="t">${esc(txt)}</span><span class="p">${money(precio)}</span></label>`;
-const pDes = DIAS.filter(d => d.des).map(d => opt("des", `Desayuno ${d.corto} - ${money(P.des)}`, `Desayuno ${d.dia.toLowerCase()}`, P.des)).join("");
+const pDes = DIAS.filter(d => d.des).map(d => opt("des", `Desayuno ${d.corto} - ${money(P.des)}`, T(`Desayuno ${d.dia.toLowerCase()}`, `Breakfast ${d.diaEn}`), P.des)).join("");
 document.getElementById("pDes").insertAdjacentHTML("beforeend", `<div class="opts">${pDes}</div>`);
 const grupo = (key, id, palabra) => {
-  const html = DIAS.filter(d => d[key]).map(d => `<div class="when">${d.dia}</div><div class="opts">${d[key].map(x => opt(id, `${palabra} ${d.corto} ${TAG[x.t].toLowerCase()} - ${money(x.p)} ${x.n}`, x.n + (x.t === "t" ? "" : ` (${TAG[x.t].toLowerCase()})`), x.p)).join("")}</div>`).join("");
+  const html = DIAS.filter(d => d[key]).map(d => `<div class="when">${diaV(d)}</div><div class="opts">${d[key].map(x => opt(id, `${palabra} ${d.corto} ${TAG[x.t].toLowerCase()} - ${money(x.p)} ${x.n}`, nom(x) + (x.t === "t" ? "" : ` (${TAGV[x.t].toLowerCase()})`), x.p)).join("")}</div>`).join("");
   document.getElementById(id === "alm" ? "pAlm" : "pCen").insertAdjacentHTML("beforeend", html);
 };
 grupo("alm", "alm", "Almuerzo"); grupo("cena", "cen", "Cena");
@@ -320,9 +343,19 @@ f.addEventListener("change", e => {
 
 // ---- el menú se abre solo con el botón "Ver el menú" o al elegir "Solo algunas comidas" ----
 const menuSec = document.getElementById("menu"), verMenu = document.getElementById("verMenu");
-const abrirMenu = (on, ir) => { menuSec.classList.toggle("on", on); verMenu.textContent = on ? "Ocultar el menú" : "Ver el menú"; verMenu.setAttribute("aria-expanded", on); if (on && ir) menuSec.scrollIntoView({ behavior: "smooth", block: "start" }); };
+const abrirMenu = (on, ir) => { menuSec.classList.toggle("on", on); verMenu.textContent = on ? T("Ocultar el menú", "Hide the menu") : T("Ver el menú", "See the menu"); verMenu.setAttribute("aria-expanded", on); if (on && ir) menuSec.scrollIntoView({ behavior: "smooth", block: "start" }); };
+abrirMenu(false, false);
 verMenu.addEventListener("click", e => { e.preventDefault(); abrirMenu(!menuSec.classList.contains("on"), true); });
 f.addEventListener("change", e => { if (e.target.name === "servicio" && e.target.value === "Solo algunas comidas") abrirMenu(true, false); });
+
+// ---- botones de WhatsApp para Rober y Fer ----
+const waBtns = consulta => {
+  const msg = quien => consulta
+    ? T(`Hola ${quien}! Tengo una consulta sobre la inscripción a la Cocina de La Revo 2027`, `Hi ${quien}! I have a question about my registration for the La Revo 2027 kitchen`)
+    : T(`Hola ${quien}! Te mando el comprobante de la inscripción a la Cocina de La Revo 2027`, `Hi ${quien}! Here's my payment receipt for the La Revo 2027 kitchen`);
+  const b = (n, quien, ver) => `<a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/549${n}?text=${encodeURIComponent(msg(quien))}">💬 ${quien} · ${ver}</a>`;
+  return b("1123357818", "Rober", T("11 2335-7818", "+54 9 11 2335-7818")) + b("1124095175", "Fer", T("11 2409-5175", "+54 9 11 2409-5175"));
+};
 
 // ---- al elegir cómo pagar, se muestra la cuenta (la misma que va en el mail de confirmación) ----
 const payBox = document.getElementById("pay");
@@ -347,10 +380,13 @@ function actualizarPago() {
   document.getElementById("comision").hidden = !(i.cur === "usd" || i.cur === "eur");
   const nota = document.getElementById("cuotaNota");
   nota.hidden = !i.primera;
-  if (i.primera) nota.innerHTML = `🗓️ Pagás en dos veces: <b>primer pago ${i.primera}</b> (la mitad). El segundo lo coordinamos por WhatsApp.`;
-  document.getElementById("waTexto").innerHTML = i.cur === "efe" ? "📲 ¿Alguna consulta? <b>Escribinos por WhatsApp</b>:"
-    : i.cur === "otra" ? "📲 <b>Escribile por WhatsApp a Rober o a Fer</b>:"
-    : "📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:";
+  if (i.primera) nota.innerHTML = T(`🗓️ Pagás en dos veces: <b>primer pago ${i.primera}</b> (la mitad). El segundo lo coordinamos por WhatsApp.`,
+    `🗓️ You pay in two parts: <b>first payment ${i.primera}</b> (half). We'll arrange the second one by WhatsApp.`);
+  const consulta = i.cur === "efe" || i.cur === "otra";
+  document.getElementById("waTexto").innerHTML = i.cur === "efe" ? T("📲 ¿Alguna consulta? <b>Escribinos por WhatsApp</b>:", "📲 Any questions? <b>Message us on WhatsApp</b>:")
+    : i.cur === "otra" ? T("📲 <b>Escribile por WhatsApp a Rober o a Fer</b>:", "📲 <b>Message Rober or Fer on WhatsApp</b>:")
+    : T("📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:", "📲 After paying, <b>send the receipt to Rober or Fer on WhatsApp</b>:");
+  document.getElementById("waBtns").innerHTML = waBtns(consulta);
   payBox.hidden = false;
 }
 f.addEventListener("change", e => { if (["pago", "cuotas", "servicio"].includes(e.target.name)) actualizarPago(); });
@@ -364,38 +400,39 @@ f.addEventListener("submit", async e => {
   const radio = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
   const marcados = n => [...f.querySelectorAll(`input[name="${n}"]:checked`)].map(i => i.value).join(", ");
   const servicio = radio("servicio"), suelto = servicio === "Solo algunas comidas";
-  if (!v("nombre")) return err("Falta tu nombre y apellido."), f.elements.nombre.focus();
-  if (!v("tel")) return err("Falta tu número de teléfono."), f.elements.tel.focus();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return err("Revisá tu mail: así te mandamos la confirmación."), f.elements.email.focus();
-  if (!servicio) return err("Elegí qué servicio querés contratar.");
-  if (suelto && !f.querySelector(".pick input:checked")) return err("Marcá al menos una comida.");
-  if (!radio("pref")) return err("Contanos tu preferencia alimentaria.");
-  if (!radio("pago")) return err("Elegí cómo vas a abonar.");
-  if (/^Otra/.test(radio("pago")) && !v("pagoOtra")) return err("Contanos cuál es la otra forma (intercambio o voluntariado)."), f.elements.pagoOtra.focus();
-  if (!document.getElementById("cuotasField").hidden && !radio("cuotas")) return err("Elegí si pagás en uno o en dos pagos.");
-  if (!SHEET_URL) return err("La inscripción todavía no está conectada. Probá de nuevo más tarde.");
+  if (!v("nombre")) return err(T("Falta tu nombre y apellido.", "Please enter your full name.")), f.elements.nombre.focus();
+  if (!v("tel")) return err(T("Falta tu número de teléfono.", "Please enter your phone number.")), f.elements.tel.focus();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return err(T("Revisá tu mail: así te mandamos la confirmación.", "Please check your email address so we can send you the confirmation.")), f.elements.email.focus();
+  if (!servicio) return err(T("Elegí qué servicio querés contratar.", "Please choose a service."));
+  if (suelto && !f.querySelector(".pick input:checked")) return err(T("Marcá al menos una comida.", "Please tick at least one meal."));
+  if (!radio("pref")) return err(T("Contanos tu preferencia alimentaria.", "Please tell us your dietary preference."));
+  if (!radio("pago")) return err(T("Elegí cómo vas a abonar.", "Please choose how you'll pay."));
+  if (/^Otra/.test(radio("pago")) && !v("pagoOtra")) return err(T("Contanos cuál es la otra forma (intercambio o voluntariado).", "Please tell us about the other option (exchange or volunteering).")), f.elements.pagoOtra.focus();
+  if (!document.getElementById("cuotasField").hidden && !radio("cuotas")) return err(T("Elegí si pagás en uno o en dos pagos.", "Please choose one or two payments."));
+  if (!SHEET_URL) return err(T("La inscripción todavía no está conectada. Probá de nuevo más tarde.", "Registration isn't connected yet. Please try again later."));
   const datos = {
     nombre: v("nombre"), telefono: v("tel"), email: v("email"), servicio,
     desayunos: suelto ? marcados("des") : "", almuerzos: suelto ? marcados("alm") : "", cenas: suelto ? marcados("cen") : "",
     total: suelto ? sumar() : (servicio.includes("carnívoro") ? 240000 : 210000),
     preferencia: radio("pref"), favorita: v("fav"), alergias: v("alergia"),
     pago: /^Otra/.test(radio("pago")) ? `${radio("pago")}: ${v("pagoOtra")}` : radio("pago"),
-    cuotas: document.getElementById("cuotasField").hidden ? "" : radio("cuotas")
+    cuotas: document.getElementById("cuotasField").hidden ? "" : radio("cuotas"),
+    idioma: LANG === "en" ? "Inglés" : "Castellano", lang: LANG
   };
-  const b = document.getElementById("send"); b.disabled = true; b.textContent = "Enviando…";
+  const b = document.getElementById("send"); b.disabled = true; b.textContent = T("Enviando…", "Sending…");
   try {
     const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "error");
-    const i = pagoInfo(servicio, datos.pago, datos.cuotas), usd = i.cur === "usd", eur = i.cur === "eur", sinCuenta = i.cur === "efe" || i.cur === "otra";
+    const i = pagoInfo(servicio, datos.pago, datos.cuotas), usd = i.cur === "usd", eur = i.cur === "eur", consulta = i.cur === "efe" || i.cur === "otra";
     const cuenta = document.querySelector(`#pay .cur[data-cur="${i.cur}"]`).innerHTML;
-    const monto = i.cur === "otra" ? "lo coordinamos por WhatsApp"
-      : i.monto || (usd ? "el monto en dólares lo coordinamos por WhatsApp" : eur ? "el monto en euros lo coordinamos por WhatsApp" : money(datos.total));
-    f.innerHTML = `<div class="done"><h2>¡Gracias, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada y te mandamos la confirmación a <b>${esc(datos.email)}</b>.</p><p>Total a pagar: <b>${esc(monto)}</b>${i.primera ? `<br>Primer pago: <b>${esc(i.primera)}</b> (la mitad). El segundo lo coordinamos por WhatsApp.` : ""}</p><div class="pay" style="text-align:left">${cuenta}${usd || eur ? '<p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>' : ""}</div><p>📲 ${sinCuenta ? "Escribile por WhatsApp a Rober o a Fer:" : "Mandá el comprobante por WhatsApp a Rober o a Fer:"}</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
+    const monto = i.cur === "otra" ? T("lo coordinamos por WhatsApp", "we'll arrange it by WhatsApp")
+      : i.monto || (usd ? T("el monto en dólares lo coordinamos por WhatsApp", "we'll confirm the amount in dollars by WhatsApp") : eur ? T("el monto en euros lo coordinamos por WhatsApp", "we'll confirm the amount in euros by WhatsApp") : money(datos.total));
+    f.innerHTML = `<div class="done"><h2>${T("¡Gracias", "Thank you")}, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>${T("Tu inscripción quedó anotada y te mandamos la confirmación a", "You're signed up! We've sent the confirmation to")} <b>${esc(datos.email)}</b>.</p><p>${T("Total a pagar", "Total to pay")}: <b>${esc(monto)}</b>${i.primera ? `<br>${T("Primer pago", "First payment")}: <b>${esc(i.primera)}</b> ${T("(la mitad). El segundo lo coordinamos por WhatsApp.", "(half). We'll arrange the second one by WhatsApp.")}` : ""}</p><div class="pay" style="text-align:left">${cuenta}${usd || eur ? `<p class="help nota">${T("⚠️ Las comisiones de transferencia corren por cuenta de quien paga.", "⚠️ Transfer fees are paid by the sender.")}</p>` : ""}</div><p>📲 ${consulta ? T("Escribile por WhatsApp a Rober o a Fer:", "Message Rober or Fer on WhatsApp:") : T("Mandá el comprobante por WhatsApp a Rober o a Fer:", "Send the receipt to Rober or Fer on WhatsApp:")}</p><div class="wa">${waBtns(consulta)}</div><p class="help">${T("Nos vemos en El Campito.", "See you at El Campito!")}</p></div>`;
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (x) {
-    b.disabled = false; b.textContent = "Enviar inscripción";
-    err("No se pudo enviar. Revisá tu conexión y probá de nuevo.");
+    b.disabled = false; b.textContent = T("Enviar inscripción", "Send my registration");
+    err(T("No se pudo enviar. Revisá tu conexión y probá de nuevo.", "We couldn't send it. Please check your connection and try again."));
   }
 });
 </script>
