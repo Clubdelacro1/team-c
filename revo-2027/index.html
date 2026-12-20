@@ -17,29 +17,30 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@600;700&display=swap">
 <style>
+/* Paleta de huerta y cocina: verdes de hierbas y marrones de madera, pan y tierra */
 :root{
-  --bg:#FBF6EE; --panel:#FFFFFF; --ink:#2A2118; --muted:#6E6153; --line:#E8DDCC;
-  --accent:#C2541B; --accent-ink:#FFFFFF; --accent-soft:#F8E6D8;
-  --veg:#2F7A47; --veg-soft:#E1F1E5; --meat:#A33A2A; --meat-soft:#F7E1DC;
-  --all:#6B5A2E; --all-soft:#F1EAD4;
+  --bg:#F5EFE3; --panel:#FFFDF8; --ink:#2E2418; --muted:#6F5E4A; --line:#E3D6BF;
+  --accent:#3F6B3A; --accent-ink:#FFFFFF; --accent-soft:#E3ECD6;
+  --brown:#6B4426; --brown-soft:#EFE2CF;
+  --veg:#3F7A3A; --veg-soft:#E3EFDA; --meat:#8A3B22; --meat-soft:#F4E0D3;
+  --all:#7A5A2E; --all-soft:#F1E6D0; --pat:#6B4426;
   --display:"Fraunces",Georgia,serif; --body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#17130F; --panel:#211B15; --ink:#F2EAE0; --muted:#B3A595; --line:#3A3027;
-  --accent:#F08A4B; --accent-ink:#1E140C; --accent-soft:#3A2618;
-  --veg:#78C98F; --veg-soft:#1C3324; --meat:#EE8C7B; --meat-soft:#3B211C;
-  --all:#D9C48A; --all-soft:#332B18; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#17130F; --panel:#211B15; --ink:#F2EAE0; --muted:#B3A595; --line:#3A3027;
-  --accent:#F08A4B; --accent-ink:#1E140C; --accent-soft:#3A2618;
-  --veg:#78C98F; --veg-soft:#1C3324; --meat:#EE8C7B; --meat-soft:#3B211C;
-  --all:#D9C48A; --all-soft:#332B18; color-scheme:dark}
+  --bg:#16130F; --panel:#211C16; --ink:#F1E9DC; --muted:#B9A890; --line:#3A3026;
+  --accent:#8DBF7A; --accent-ink:#14200F; --accent-soft:#24331F;
+  --brown:#C9A27E; --brown-soft:#2E241A;
+  --veg:#8DBF7A; --veg-soft:#1E2E1B; --meat:#E59A7E; --meat-soft:#3A221A;
+  --all:#D9C08A; --all-soft:#30281A; --pat:#C9A27E; color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding:0 16px 64px}
-.wrap{max-width:720px;margin:0 auto}
+.wrap{max-width:720px;margin:0 auto;position:relative}
+/* dibujos de hierbas y especias de fondo */
+.bgpat{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.35;pointer-events:none}
+.hero .herobg{position:absolute;inset:0;width:100%;height:100%;opacity:.13;color:#F5EFE3;pointer-events:none}
 h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -48,12 +49,73 @@ a{color:var(--accent)}
 .langbar a{display:inline-flex;align-items:center;padding:7px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px}
 .langbar a[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
 .langbar svg{width:27px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #0002;flex:none}
-header.hero{padding:16px 0 24px}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
-.lead{color:var(--muted);margin:12px 0 0;font-size:17px}
+header.hero{position:relative;overflow:hidden;margin-top:12px;padding:28px 22px 24px;border-radius:24px;color:#FFF8EC;background:radial-gradient(120% 90% at 85% 0%,#5C7F45 0%,rgba(92,127,69,0) 55%),linear-gradient(160deg,#2F4A2C 0%,#3B3A22 55%,#4A3320 100%);box-shadow:0 18px 40px -22px #2E241880}
+.hero > *:not(.stk):not(.nota){position:relative}
+.pot{position:absolute;top:14px;right:14px;width:130px;height:130px}
+.pot .steam path{animation:rise 3.2s ease-in-out infinite;opacity:0}
+.pot .steam path:nth-child(2){animation-delay:1s}.pot .steam path:nth-child(3){animation-delay:2s}
+@keyframes rise{0%{transform:translateY(6px);opacity:0}40%{opacity:.85}100%{transform:translateY(-8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.pot .steam path{animation:none;opacity:.7}}
+@media (max-width:560px){.pot{width:86px;height:86px;opacity:.5;top:8px;right:6px}}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#CFE3B8}
+h1{font-size:clamp(32px,8vw,50px);margin-top:8px;padding-right:150px;color:#FFF8EC}
+@media (max-width:560px){h1{padding-right:40px}}
+.lead{color:#E9DFCB;margin:12px 0 0;font-size:17px;max-width:520px}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;color:#FFF8EC}
+.hero .sub{color:#E9DFCB}.hero .sub strong{color:#FFF8EC}
+.hero .btn{background:#8DBF7A;color:#14200F}
+.hero .btn.ghost{background:transparent;border-color:rgba(255,248,236,.55);color:#FFF8EC}
+.price{color:var(--ink)}
+.price .pic{float:right;font-size:30px;line-height:1}
+/* tres motivos para anotarse */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 14px;margin:26px 0 0}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.feat .fi{font-size:26px;line-height:1.1}
+.feat b{color:var(--ink);font-size:15px}
+@media (max-width:560px){.feats{grid-template-columns:1fr}.feat{flex-direction:row;flex-wrap:wrap;align-items:center;column-gap:10px}.feat .fi{font-size:22px}.feat span:last-child{flex-basis:100%}}
+/* ===== Collage: recortes de papel, cinta adhesiva y stickers que se mueven ===== */
+:root{--hand:"Caveat","Segoe Print","Comic Sans MS",cursive}
+/* títulos subrayados a mano con fibra */
+section > h2{display:inline-block;text-decoration:underline wavy var(--accent);text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-skip-ink:none;margin-bottom:14px}
+/* la portada termina en papel rasgado */
+header.hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),97% 100%,93% calc(100% - 9px),88% calc(100% - 2px),83% calc(100% - 12px),77% calc(100% - 4px),71% 100%,66% calc(100% - 10px),60% calc(100% - 3px),54% calc(100% - 13px),48% calc(100% - 5px),42% 100%,37% calc(100% - 11px),31% calc(100% - 3px),25% calc(100% - 12px),19% calc(100% - 2px),13% calc(100% - 10px),7% 100%,3% calc(100% - 8px),0 calc(100% - 3px));border-radius:24px 24px 0 0;padding-bottom:36px}
+/* stickers: recorte blanco alrededor + sombrita */
+.stk{position:absolute;line-height:1;font-size:40px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(3px 5px 4px rgba(0,0,0,.3));animation:flota 4s ease-in-out infinite;pointer-events:none;user-select:none}
+.stk.big{font-size:84px}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-8px) rotate(calc(var(--r,0deg) + 8deg))}}
+.s1{top:18px;right:22px;--r:-10deg;animation-duration:5s}
+.s2{top:118px;right:132px;--r:14deg;animation-delay:-1s;font-size:34px}
+.s3{top:150px;right:18px;--r:-18deg;animation-delay:-2.2s}
+.s4{top:-6px;right:150px;--r:22deg;animation-delay:-3s;font-size:30px}
+/* globito escrito a mano */
+.nota{position:absolute;top:104px;right:44px;font-family:var(--hand);font-size:26px;font-weight:700;color:#2E2418;background:#F7E27A;padding:2px 12px 4px;transform:rotate(7deg);box-shadow:2px 3px 0 rgba(0,0,0,.25);animation:late 2.6s ease-in-out infinite}
+@keyframes late{0%,100%{transform:rotate(7deg) scale(1)}50%{transform:rotate(3deg) scale(1.08)}}
+@media (max-width:560px){.stk.big{font-size:56px}.s1{top:10px;right:8px}.s2,.s4{display:none}.s3{top:auto;bottom:40px;right:10px;font-size:32px}.nota{top:76px;right:6px;font-size:20px}}
+/* cinta adhesiva */
+.tape{position:relative}
+.tape::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(235,222,180,.82);border-left:2px dashed rgba(255,255,255,.5);border-right:2px dashed rgba(255,255,255,.5);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.12);z-index:2}
+/* tarjetas de precio y motivos: torcidas, como pegadas a mano */
+.price{transition:transform .25s}
+.price.c{transform:rotate(-2deg)}.price.v{transform:rotate(1.6deg)}
+.price:hover{transform:rotate(0) scale(1.03)}
+.price .pic{display:inline-block;animation:wiggle 2.4s ease-in-out infinite;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff)}
+.price.v .pic{animation-delay:-1.2s}
+@keyframes wiggle{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(12deg)}}
+.ahorro{transform:rotate(-3deg);border:2px dashed var(--accent);font-family:var(--hand);font-size:20px;padding:0 10px}
+.feat{border:none;border-radius:4px;box-shadow:3px 4px 0 rgba(46,36,24,.12);transition:transform .25s}
+.feat:nth-child(1){background:#FFF6D9;transform:rotate(-1.5deg)}
+.feat:nth-child(2){background:#E3EFDA;transform:rotate(1.2deg)}
+.feat:nth-child(3){background:#F4E0D3;transform:rotate(-.8deg)}
+.feat:hover{transform:rotate(0) scale(1.03)}
+.feat .fi{display:inline-block;animation:salta 2.8s ease-in-out infinite}
+.feat:nth-child(2) .fi{animation-delay:-.9s}.feat:nth-child(3) .fi{animation-delay:-1.8s}
+@keyframes salta{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-6px) rotate(-12deg)}60%{transform:translateY(0) rotate(8deg)}}
+.feat b{font-family:var(--hand);font-size:24px;line-height:1.1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .feat{color:#4A3B2A}:root:not([data-theme="light"]) .feat b{color:#2E2418}}
+/* los días del menú: como tarjetas de receta */
+.day:nth-child(odd){transform:rotate(-.4deg)}.day:nth-child(even){transform:rotate(.4deg)}
+@media (prefers-reduced-motion:reduce){.stk,.nota,.price .pic,.feat .fi{animation:none}}
 .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 8px}
 .price{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
 .price .k{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
@@ -67,7 +129,7 @@ h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .pay dt{color:var(--muted)}
 .pay dd{margin:0;font-weight:700;word-break:break-word;font-variant-numeric:tabular-nums}
 .pay .nota{font-size:13px;margin:12px 0 8px}
-.pay .mailnote{font-size:14px;margin:12px 0;padding:10px 12px;background:#fff;border-radius:10px;color:var(--ink)}
+.pay .mailnote{font-size:14px;margin:12px 0;padding:10px 12px;background:var(--panel);border-radius:10px;color:var(--ink)}
 .price .old{font-size:18px;color:var(--muted);font-weight:400;margin-right:4px}
 .ahorro{display:inline-block;margin:6px 0 4px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
 .opt .ahorro{display:table;margin:4px 0 0}
@@ -98,7 +160,9 @@ section > h2{font-size:28px}
 .dish.c .tag{color:var(--meat)} .dish.v .tag{color:var(--veg)} .dish.t .tag{color:var(--all)}
 .ing{font-size:14px;color:var(--muted);margin-top:4px}
 .ing b{color:var(--ink);font-weight:700}
-form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;border-top:6px solid var(--accent);box-shadow:0 14px 30px -24px #2E241860}
+.day > summary h3{color:var(--brown)}
+.day{border-left:4px solid var(--accent)}
 .field{margin-bottom:20px}
 .field > label,.field > .q{display:block;font-weight:800;margin-bottom:6px}
 .req{color:var(--accent)}
@@ -134,6 +198,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
 </style>
 </head>
 <body>
+<svg class="bgpat" aria-hidden="true"><filter id="papel"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .42  0 0 0 0 .27  0 0 0 0 .15  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#papel)"/></svg>
 <div class="wrap">
   <!-- Idioma: los textos en inglés están en data-en (y data-en-ph para los placeholders). Las opciones que se mandan a la planilla quedan siempre en castellano. -->
   <nav class="langbar" aria-label="Idioma / Language">
@@ -142,6 +207,11 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
     <a href="./?lang=en" id="langEn" lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="uk"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg></a>
   </nav>
   <header class="hero">
+    <span class="stk big s1" aria-hidden="true">🍲</span>
+    <span class="stk s2" aria-hidden="true">🍅</span>
+    <span class="stk s3" aria-hidden="true">🌶️</span>
+    <span class="stk s4" aria-hidden="true">🧄</span>
+    <span class="nota" aria-hidden="true" data-en="yum!">¡ñam!</span>
     <div class="eyebrow" data-en="Kitchen service">Servicio de cocina</div>
     <h1>La Revo 2027 · El Campito</h1>
     <p class="lead" data-en="Homemade, tasty food cooked with love for the 9 days of the gathering. Check each day's menu and ingredients, and sign up below.">Comida casera, rica y hecha con amor para los 9 días del encuentro. Mirá el menú de cada día, con sus ingredientes, y anotate abajo.</p>
@@ -150,12 +220,18 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <span class="chip" data-en="🍽️ 8 breakfasts, 8 lunches and 8 dinners">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k" data-en="Full meat menu">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="fx">US$150 · €145</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
-      <div class="price v"><div class="k" data-en="Full veggie menu">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price c tape"><span class="pic" aria-hidden="true">🍖</span><div class="k" data-en="Full meat menu">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="fx">US$150 · €145</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price v tape"><span class="pic" aria-hidden="true">🥦</span><div class="k" data-en="Full veggie menu">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro" data-en="15% off">15% de descuento</div><div class="s" data-en="Breakfasts, lunches and dinners<br>Offer valid until January 1, 2027">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
     <p class="sub" data-en="🎁 <strong>Offer:</strong> the full menu is 15% cheaper than buying every meal separately. <strong>Valid for everyone who books and signs up by January 1, 2027.</strong> You can also choose just some meals. Prices are in Argentine pesos ($), US dollars (US$) and euros (€).">🎁 <strong>Promo:</strong> con el menú completo tenés un 15% de descuento frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
     <div class="cta"><a class="btn" href="#inscripcion" data-en="Sign me up">Anotarme</a><a class="btn ghost" href="#menu" id="verMenu" aria-expanded="false" aria-controls="menu">Ver el menú</a></div>
   </header>
+
+  <div class="feats">
+    <div class="feat tape"><span class="fi" aria-hidden="true">🌿</span><b data-en="Fresh ingredients">Ingredientes frescos</b><span data-en="Bought and prepped day by day.">Comprados y preparados día a día.</span></div>
+    <div class="feat tape"><span class="fi" aria-hidden="true">🔥</span><b data-en="Cooked on the spot">Cocinado en el momento</b><span data-en="From the pot straight to your plate.">De la olla directo a tu plato.</span></div>
+    <div class="feat tape"><span class="fi" aria-hidden="true">💚</span><b data-en="Made with love">Hecho con amor</b><span data-en="You enjoy the gathering, we take care of the food.">Vos disfrutá del encuentro, la comida la ponemos nosotros.</span></div>
+  </div>
 
   <section id="menu">
     <h2 data-en="Menu, day by day">Menú día por día</h2>
