@@ -62,6 +62,7 @@ h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .pay dt{color:var(--muted)}
 .pay dd{margin:0;font-weight:700;word-break:break-word;font-variant-numeric:tabular-nums}
 .pay .nota{font-size:13px;margin:12px 0 8px}
+.pay .mailnote{font-size:14px;margin:12px 0;padding:10px 12px;background:#fff;border-radius:10px;color:var(--ink)}
 .price .old{font-size:18px;color:var(--muted);font-weight:400;margin-right:4px}
 .ahorro{display:inline-block;margin:6px 0 4px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
 .opt .ahorro{display:table;margin:4px 0 0}
@@ -190,25 +191,36 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <div class="field"><label for="alergia">¿Sos alérgicx a algún alimento, o hay algo que nos quieras contar?</label><p class="help">Si es así, el primer día acercate a la cocina así sabemos quién sos y te guardamos tu plato.</p><textarea id="alergia" name="alergia"></textarea></div>
 
       <div class="field"><span class="q">¿Cómo abonás? <span class="req">*</span></span>
+        <p class="help">¿Pagás con Wise? Elegí dólares o euros.</p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="pago" value="Transferencia al alias ferlucino"><span class="t">Transferencia al alias ferlucino</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Transferencia en dólares (Prex)"><span class="t">Transferencia en dólares (Prex)</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Transferencia en euros (cuenta en Francia)"><span class="t">Transferencia en euros (cuenta en Francia)</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Wise - Prex - Cuenta extranjera"><span class="t">Wise, Prex o cuenta extranjera</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Me gustaría pagar en 2 cuotas"><span class="t">Me gustaría pagar en 2 cuotas</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t">Solo puedo pagar en efectivo</span></label>
-          <label class="opt"><input type="radio" name="pago" value="Otra"><span class="t">Otra (por ejemplo, si ya tenés las comidas incluidas)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en pesos (alias ferlucino)"><span class="t">💸 Transferencia en pesos (alias ferlucino)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en dólares (Prex)"><span class="t">💵 Transferencia en dólares (Prex)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en euros (cuenta en Francia)"><span class="t">💶 Transferencia en euros (cuenta en Francia)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t">💴 Solo puedo pagar en efectivo</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Otra (intercambio o voluntariado)"><span class="t">🤝 Otra (intercambio o voluntariado)</span></label>
+        </div>
+        <div id="otraBox" hidden style="margin-top:10px"><label for="pagoOtra" class="help">Contanos cuál <span class="req">*</span></label><input id="pagoOtra" name="pagoOtra" type="text" placeholder="Por ejemplo: ayudo en la cocina, intercambio por…"></div>
+      </div>
+
+      <div class="field" id="cuotasField" hidden><span class="q">¿En cuántos pagos? <span class="req">*</span></span>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="cuotas" value="Un solo pago"><span class="t">Un solo pago</span></label>
+          <label class="opt"><input type="radio" name="cuotas" value="Dos pagos"><span class="t">Dos pagos <small class="fxs">la mitad ahora y la otra mitad más adelante (la fecha la coordinamos por WhatsApp)</small></span></label>
         </div>
       </div>
-      <div class="pay" id="pay">
-        <h4>💸 Pago en pesos</h4>
-        <dl><dt>Alias</dt><dd>ferlucino</dd></dl>
-        <h4>💵 Pago en dólares</h4>
-        <dl><dt>Menú carnívoro</dt><dd>US$150</dd><dt>Menú veggie</dt><dd>US$135</dd><dt>Titular</dt><dd>Roberto Varela</dd><dt>Banco</dt><dd>Prex · Cuenta en dólares</dd><dt>CBU</dt><dd>3220001812007053630029</dd><dt>Alias</dt><dd>PREXUSD</dd><dt>N° de cuenta Prex</dt><dd>32398687</dd></dl>
-        <h4>💶 Pago en euros</h4>
-        <dl><dt>Menú carnívoro</dt><dd>€145</dd><dt>Menú veggie</dt><dd>€125</dd><dt>Titular</dt><dd>M. Fernando Lucino</dd><dt>IBAN</dt><dd>FR76 3000 3002 6000 0505 5247 176</dd><dt>BIC/SWIFT</dt><dd>SOGEFRPP</dd><dt>RIB</dt><dd>30003 00260 00050552471 76</dd><dt>Banco</dt><dd>2 Av. du 11 Novembre, 64100 Bayonne (Francia)</dd></dl>
-        <p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>
-        <p class="help" style="margin:0 0 8px">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p>
+      <div class="pay" id="pay" hidden>
+        <div class="cur" data-cur="ars"><h4>💸 Pago en pesos</h4>
+        <dl><dt>Alias</dt><dd>ferlucino</dd></dl></div>
+        <div class="cur" data-cur="usd"><h4>💵 Pago en dólares</h4>
+        <dl><dt>Menú carnívoro</dt><dd>US$150</dd><dt>Menú veggie</dt><dd>US$135</dd><dt>Titular</dt><dd>Roberto Varela</dd><dt>Banco</dt><dd>Prex · Cuenta en dólares</dd><dt>CBU</dt><dd>3220001812007053630029</dd><dt>Alias</dt><dd>PREXUSD</dd><dt>N° de cuenta Prex</dt><dd>32398687</dd></dl></div>
+        <div class="cur" data-cur="eur"><h4>💶 Pago en euros</h4>
+        <dl><dt>Menú carnívoro</dt><dd>€145</dd><dt>Menú veggie</dt><dd>€125</dd><dt>Titular</dt><dd>M. Fernando Lucino</dd><dt>IBAN</dt><dd>FR76 3000 3002 6000 0505 5247 176</dd><dt>BIC/SWIFT</dt><dd>SOGEFRPP</dd><dt>RIB</dt><dd>30003 00260 00050552471 76</dd><dt>Banco</dt><dd>2 Av. du 11 Novembre, 64100 Bayonne (Francia)</dd></dl></div>
+        <div class="cur" data-cur="efe"><h4>💴 Pago en efectivo</h4><p class="help" style="margin:0">Recordá <b>traer el pago en efectivo el primer día del evento</b>. Porfa, ¿nos ayudarías con el cambio? Si podés, traé el monto justo 🙏. Cualquier consulta, estamos a disposición: Rober 11 2335-7818 · Fer 11 2409-5175.</p></div>
+        <div class="cur" data-cur="otra"><h4>🤝 Intercambio o voluntariado</h4><p class="help" style="margin:0">Escribile a Rober (11 2335-7818) o a Fer (11 2409-5175) por WhatsApp y lo charlan.</p></div>
+        <p class="help nota" id="comision">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>
+        <p class="help nota" id="cuotaNota" hidden></p>
+        <p class="help mailnote">📧 Te vamos a mandar un <b>mail de confirmación con estos mismos datos</b>, así los tenés a mano.</p>
+        <p class="help" style="margin:0 0 8px" id="waTexto">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p>
         <div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div>
       </div>
       <button class="btn" type="submit" id="send" style="width:100%">Enviar inscripción</button>
@@ -312,6 +324,37 @@ const abrirMenu = (on, ir) => { menuSec.classList.toggle("on", on); verMenu.text
 verMenu.addEventListener("click", e => { e.preventDefault(); abrirMenu(!menuSec.classList.contains("on"), true); });
 f.addEventListener("change", e => { if (e.target.name === "servicio" && e.target.value === "Solo algunas comidas") abrirMenu(true, false); });
 
+// ---- al elegir cómo pagar, se muestra la cuenta (la misma que va en el mail de confirmación) ----
+const payBox = document.getElementById("pay");
+const elegido = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+// qué cuenta corresponde, cuánto es y cuánto es la primera mitad si paga en dos veces
+function pagoInfo(servicio, pago, cuotas) {
+  const cur = /dólares/.test(pago) ? "usd" : /euros/.test(pago) ? "eur" : /efectivo/.test(pago) ? "efe" : /^Otra/.test(pago) ? "otra" : "ars";
+  const completo = /^Menú completo/.test(servicio), carne = /carnívoro/.test(servicio);
+  const fmt = (n, s) => s === "US$" || s === "€" ? s + n.toLocaleString("es-AR", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) : money(n);
+  const val = cur === "usd" ? [carne ? 150 : 135, "US$"] : cur === "eur" ? [carne ? 145 : 125, "€"] : [carne ? 240000 : 210000, "$"];
+  const monto = !completo ? null : cur === "otra" ? null : fmt(val[0], val[1]);
+  const primera = completo && cuotas === "Dos pagos" && cur !== "otra" ? fmt(val[0] / 2, val[1]) : null;
+  return { cur, completo, monto, primera };
+}
+function actualizarPago() {
+  const servicio = elegido("servicio"), pago = elegido("pago"), cuotas = elegido("cuotas");
+  const i = pagoInfo(servicio, pago, cuotas);
+  document.getElementById("otraBox").hidden = i.cur !== "otra";
+  document.getElementById("cuotasField").hidden = !(i.completo && pago && i.cur !== "otra");
+  if (!pago) return;
+  payBox.querySelectorAll(".cur").forEach(c => c.hidden = c.dataset.cur !== i.cur);
+  document.getElementById("comision").hidden = !(i.cur === "usd" || i.cur === "eur");
+  const nota = document.getElementById("cuotaNota");
+  nota.hidden = !i.primera;
+  if (i.primera) nota.innerHTML = `🗓️ Pagás en dos veces: <b>primer pago ${i.primera}</b> (la mitad). El segundo lo coordinamos por WhatsApp.`;
+  document.getElementById("waTexto").innerHTML = i.cur === "efe" ? "📲 ¿Alguna consulta? <b>Escribinos por WhatsApp</b>:"
+    : i.cur === "otra" ? "📲 <b>Escribile por WhatsApp a Rober o a Fer</b>:"
+    : "📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:";
+  payBox.hidden = false;
+}
+f.addEventListener("change", e => { if (["pago", "cuotas", "servicio"].includes(e.target.name)) actualizarPago(); });
+
 // ---- enviar ----
 const out = document.getElementById("out");
 const err = m => { out.innerHTML = `<div class="msg err">${esc(m)}</div>`; };
@@ -328,23 +371,27 @@ f.addEventListener("submit", async e => {
   if (suelto && !f.querySelector(".pick input:checked")) return err("Marcá al menos una comida.");
   if (!radio("pref")) return err("Contanos tu preferencia alimentaria.");
   if (!radio("pago")) return err("Elegí cómo vas a abonar.");
+  if (/^Otra/.test(radio("pago")) && !v("pagoOtra")) return err("Contanos cuál es la otra forma (intercambio o voluntariado)."), f.elements.pagoOtra.focus();
+  if (!document.getElementById("cuotasField").hidden && !radio("cuotas")) return err("Elegí si pagás en uno o en dos pagos.");
   if (!SHEET_URL) return err("La inscripción todavía no está conectada. Probá de nuevo más tarde.");
   const datos = {
     nombre: v("nombre"), telefono: v("tel"), email: v("email"), servicio,
     desayunos: suelto ? marcados("des") : "", almuerzos: suelto ? marcados("alm") : "", cenas: suelto ? marcados("cen") : "",
     total: suelto ? sumar() : (servicio.includes("carnívoro") ? 240000 : 210000),
-    preferencia: radio("pref"), favorita: v("fav"), alergias: v("alergia"), pago: radio("pago")
+    preferencia: radio("pref"), favorita: v("fav"), alergias: v("alergia"),
+    pago: /^Otra/.test(radio("pago")) ? `${radio("pago")}: ${v("pagoOtra")}` : radio("pago"),
+    cuotas: document.getElementById("cuotasField").hidden ? "" : radio("cuotas")
   };
   const b = document.getElementById("send"); b.disabled = true; b.textContent = "Enviando…";
   try {
     const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "error");
-    const usd = /dólares/.test(datos.pago), eur = /euros/.test(datos.pago), carne = servicio.includes("carnívoro");
-    const dls = [...document.querySelectorAll("#pay dl")], cuenta = dls[usd ? 1 : eur ? 2 : 0].outerHTML;
-    const monto = usd ? (suelto ? "el monto en dólares lo coordinamos por WhatsApp" : (carne ? "US$150" : "US$135"))
-      : eur ? (suelto ? "el monto en euros lo coordinamos por WhatsApp" : (carne ? "€145" : "€125")) : money(datos.total);
-    f.innerHTML = `<div class="done"><h2>¡Gracias, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada y te mandamos la confirmación a <b>${esc(datos.email)}</b>.</p><p>Total a pagar: <b>${esc(monto)}</b></p><div class="pay" style="text-align:left">${cuenta}${usd || eur ? '<p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>' : ""}</div><p>📲 Mandá el comprobante por WhatsApp a Rober o a Fer:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
+    const i = pagoInfo(servicio, datos.pago, datos.cuotas), usd = i.cur === "usd", eur = i.cur === "eur", sinCuenta = i.cur === "efe" || i.cur === "otra";
+    const cuenta = document.querySelector(`#pay .cur[data-cur="${i.cur}"]`).innerHTML;
+    const monto = i.cur === "otra" ? "lo coordinamos por WhatsApp"
+      : i.monto || (usd ? "el monto en dólares lo coordinamos por WhatsApp" : eur ? "el monto en euros lo coordinamos por WhatsApp" : money(datos.total));
+    f.innerHTML = `<div class="done"><h2>¡Gracias, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada y te mandamos la confirmación a <b>${esc(datos.email)}</b>.</p><p>Total a pagar: <b>${esc(monto)}</b>${i.primera ? `<br>Primer pago: <b>${esc(i.primera)}</b> (la mitad). El segundo lo coordinamos por WhatsApp.` : ""}</p><div class="pay" style="text-align:left">${cuenta}${usd || eur ? '<p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>' : ""}</div><p>📲 ${sinCuenta ? "Escribile por WhatsApp a Rober o a Fer:" : "Mandá el comprobante por WhatsApp a Rober o a Fer:"}</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (x) {
     b.disabled = false; b.textContent = "Enviar inscripción";
