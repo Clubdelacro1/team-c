@@ -55,6 +55,13 @@ h1{font-size:clamp(32px,8vw,48px);margin-top:8px}
 .price.c .k{color:var(--meat)} .price.v .k{color:var(--veg)}
 .price .n{font-family:var(--display);font-size:28px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
 .price .s{color:var(--muted);font-size:14px}
+.price .fx{font-weight:800;font-size:15px;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.pay h4{margin:16px 0 6px;font-size:15px}
+.pay h4:first-child{margin-top:0}
+.pay dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:14px}
+.pay dt{color:var(--muted)}
+.pay dd{margin:0;font-weight:700;word-break:break-word;font-variant-numeric:tabular-nums}
+.pay .nota{font-size:13px;margin:12px 0 8px}
 .price .old{font-size:18px;color:var(--muted);font-weight:400;margin-right:4px}
 .ahorro{display:inline-block;margin:6px 0 4px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px}
 .opt .ahorro{display:table;margin:4px 0 0}
@@ -97,7 +104,8 @@ textarea{min-height:80px;resize:vertical}
 .opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
 .opt input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
 .opt .t{flex:1}
-.opt .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.opt .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.opt .fxs{display:block;font-weight:600;font-size:12px;color:var(--muted)}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .pick{display:none}
 .pick.on{display:block}
@@ -130,8 +138,8 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <span class="chip">🍽️ 8 desayunos, 8 almuerzos y 8 cenas</span>
     </div>
     <div class="prices">
-      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
-      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price c"><div class="k">Menú completo carnívoro</div><div class="n"><s class="old">$286.000</s> $240.000</div><div class="fx">US$150 · €145</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
+      <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
     <p class="sub">🎁 <strong>Promo:</strong> con el menú completo tenés un 15% de descuento frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
     <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
@@ -150,11 +158,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
     <form id="f" novalidate>
       <div class="field"><label for="nombre">Nombre y apellido <span class="req">*</span></label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
       <div class="field"><label for="tel">Número de teléfono (WhatsApp) <span class="req">*</span></label><input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Con código de país si sos de afuera" required></div>
+      <div class="field"><label for="email">Tu mail <span class="req">*</span></label><p class="help">Te mandamos la confirmación con los datos para pagar.</p><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
 
       <div class="field"><span class="q">¿Qué servicio te gustaría contratar? <span class="req">*</span></span>
         <div class="opts">
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">15% de descuento</small></span><span class="p">$240.000</span></label>
-          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">15% de descuento</small></span><span class="p">$210.000</span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo carnívoro $240.000"><span class="t">Menú completo carnívoro<small class="ahorro">15% de descuento</small></span><span class="p">$240.000<small class="fxs">US$150 · €145</small></span></label>
+          <label class="opt"><input type="radio" name="servicio" value="Menú completo veggie $210.000"><span class="t">Menú completo veggie<small class="ahorro">15% de descuento</small></span><span class="p">$210.000<small class="fxs">US$135 · €125</small></span></label>
           <label class="opt"><input type="radio" name="servicio" value="Solo algunas comidas"><span class="t">Solo algunas comidas (elegilas abajo)</span></label>
           <p class="hint promo">🎁 El precio promocional del menú completo vale para quienes reserven y se inscriban hasta el <strong>1 de enero de 2027</strong>.</p>
         </div>
@@ -181,13 +190,25 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <div class="field"><span class="q">¿Cómo abonás? <span class="req">*</span></span>
         <div class="opts">
           <label class="opt"><input type="radio" name="pago" value="Transferencia al alias ferlucino"><span class="t">Transferencia al alias ferlucino</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en dólares (Prex)"><span class="t">Transferencia en dólares (Prex)</span></label>
+          <label class="opt"><input type="radio" name="pago" value="Transferencia en euros (cuenta en Francia)"><span class="t">Transferencia en euros (cuenta en Francia)</span></label>
           <label class="opt"><input type="radio" name="pago" value="Wise - Prex - Cuenta extranjera"><span class="t">Wise, Prex o cuenta extranjera</span></label>
           <label class="opt"><input type="radio" name="pago" value="Me gustaría pagar en 2 cuotas"><span class="t">Me gustaría pagar en 2 cuotas</span></label>
           <label class="opt"><input type="radio" name="pago" value="Solo puedo pagar en efectivo"><span class="t">Solo puedo pagar en efectivo</span></label>
           <label class="opt"><input type="radio" name="pago" value="Otra"><span class="t">Otra (por ejemplo, si ya tenés las comidas incluidas)</span></label>
         </div>
       </div>
-      <div class="pay"><div class="help" style="margin:0 0 2px">Pago por transferencia al alias</div><div class="alias">ferlucino</div><p class="help" style="margin:10px 0 8px">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div></div>
+      <div class="pay" id="pay">
+        <h4>💸 Pago en pesos</h4>
+        <dl><dt>Alias</dt><dd>ferlucino</dd></dl>
+        <h4>💵 Pago en dólares</h4>
+        <dl><dt>Menú carnívoro</dt><dd>US$150</dd><dt>Menú veggie</dt><dd>US$135</dd><dt>Titular</dt><dd>Roberto Varela</dd><dt>Banco</dt><dd>Prex · Cuenta en dólares</dd><dt>CBU</dt><dd>3220001812007053630029</dd><dt>Alias</dt><dd>PREXUSD</dd><dt>N° de cuenta Prex</dt><dd>32398687</dd></dl>
+        <h4>💶 Pago en euros</h4>
+        <dl><dt>Menú carnívoro</dt><dd>€145</dd><dt>Menú veggie</dt><dd>€125</dd><dt>Titular</dt><dd>M. Fernando Lucino</dd><dt>IBAN</dt><dd>FR76 3000 3002 6000 0505 5247 176</dd><dt>BIC/SWIFT</dt><dd>SOGEFRPP</dd><dt>RIB</dt><dd>30003 00260 00050552471 76</dd><dt>Banco</dt><dd>2 Av. du 11 Novembre, 64100 Bayonne (Francia)</dd></dl>
+        <p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>
+        <p class="help" style="margin:0 0 8px">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p>
+        <div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div>
+      </div>
       <button class="btn" type="submit" id="send" style="width:100%">Enviar inscripción</button>
       <div id="out"></div>
     </form>
@@ -294,13 +315,14 @@ f.addEventListener("submit", async e => {
   const servicio = radio("servicio"), suelto = servicio === "Solo algunas comidas";
   if (!v("nombre")) return err("Falta tu nombre y apellido."), f.elements.nombre.focus();
   if (!v("tel")) return err("Falta tu número de teléfono."), f.elements.tel.focus();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) return err("Revisá tu mail: así te mandamos la confirmación."), f.elements.email.focus();
   if (!servicio) return err("Elegí qué servicio querés contratar.");
   if (suelto && !f.querySelector(".pick input:checked")) return err("Marcá al menos una comida.");
   if (!radio("pref")) return err("Contanos tu preferencia alimentaria.");
   if (!radio("pago")) return err("Elegí cómo vas a abonar.");
   if (!SHEET_URL) return err("La inscripción todavía no está conectada. Probá de nuevo más tarde.");
   const datos = {
-    nombre: v("nombre"), telefono: v("tel"), servicio,
+    nombre: v("nombre"), telefono: v("tel"), email: v("email"), servicio,
     desayunos: suelto ? marcados("des") : "", almuerzos: suelto ? marcados("alm") : "", cenas: suelto ? marcados("cen") : "",
     total: suelto ? sumar() : (servicio.includes("carnívoro") ? 240000 : 210000),
     preferencia: radio("pref"), favorita: v("fav"), alergias: v("alergia"), pago: radio("pago")
@@ -310,7 +332,11 @@ f.addEventListener("submit", async e => {
     const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "error");
-    f.innerHTML = `<div class="done"><h2>¡Listo, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada.</p><p>Total: <b>${money(datos.total)}</b><br>Alias para transferir: <b>ferlucino</b></p><p>📲 Mandá el comprobante por WhatsApp a Rober o a Fer:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
+    const usd = /dólares/.test(datos.pago), eur = /euros/.test(datos.pago), carne = servicio.includes("carnívoro");
+    const dls = [...document.querySelectorAll("#pay dl")], cuenta = dls[usd ? 1 : eur ? 2 : 0].outerHTML;
+    const monto = usd ? (suelto ? "el monto en dólares lo coordinamos por WhatsApp" : (carne ? "US$150" : "US$135"))
+      : eur ? (suelto ? "el monto en euros lo coordinamos por WhatsApp" : (carne ? "€145" : "€125")) : money(datos.total);
+    f.innerHTML = `<div class="done"><h2>¡Gracias, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada y te mandamos la confirmación a <b>${esc(datos.email)}</b>.</p><p>Total a pagar: <b>${esc(monto)}</b></p><div class="pay" style="text-align:left">${cuenta}${usd || eur ? '<p class="help nota">⚠️ Las comisiones de transferencia corren por cuenta de quien paga.</p>' : ""}</div><p>📲 Mandá el comprobante por WhatsApp a Rober o a Fer:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (x) {
     b.disabled = false; b.textContent = "Enviar inscripción";
