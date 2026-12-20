@@ -107,6 +107,8 @@ textarea{min-height:80px;resize:vertical}
 .opt .p{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
 .opt .fxs{display:block;font-weight:600;font-size:12px;color:var(--muted)}
 .opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+#menu{display:none}
+#menu.on{display:block}
 .pick{display:none}
 .pick.on{display:block}
 .pick fieldset{border:0;padding:0;margin:0 0 16px}
@@ -142,7 +144,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <div class="price v"><div class="k">Menú completo veggie</div><div class="n"><s class="old">$248.000</s> $210.000</div><div class="fx">US$135 · €125</div><div class="ahorro">15% de descuento</div><div class="s">Desayunos, almuerzos y cenas<br>Promo hasta el 1 de enero de 2027</div></div>
     </div>
     <p class="sub">🎁 <strong>Promo:</strong> con el menú completo tenés un 15% de descuento frente a comprar todas las comidas sueltas. <strong>Válida para quienes reserven y se inscriban hasta el 1 de enero de 2027.</strong> También podés elegir solo algunas comidas.</p>
-    <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu">Ver el menú</a></div>
+    <div class="cta"><a class="btn" href="#inscripcion">Anotarme</a><a class="btn ghost" href="#menu" id="verMenu" aria-expanded="false" aria-controls="menu">Ver el menú</a></div>
   </header>
 
   <section id="menu">
@@ -303,6 +305,12 @@ f.addEventListener("change", e => {
   if (e.target.name === "servicio") pick.classList.toggle("on", e.target.value === "Solo algunas comidas");
   sumar();
 });
+
+// ---- el menú se abre solo con el botón "Ver el menú" o al elegir "Solo algunas comidas" ----
+const menuSec = document.getElementById("menu"), verMenu = document.getElementById("verMenu");
+const abrirMenu = (on, ir) => { menuSec.classList.toggle("on", on); verMenu.textContent = on ? "Ocultar el menú" : "Ver el menú"; verMenu.setAttribute("aria-expanded", on); if (on && ir) menuSec.scrollIntoView({ behavior: "smooth", block: "start" }); };
+verMenu.addEventListener("click", e => { e.preventDefault(); abrirMenu(!menuSec.classList.contains("on"), true); });
+f.addEventListener("change", e => { if (e.target.name === "servicio" && e.target.value === "Solo algunas comidas") abrirMenu(true, false); });
 
 // ---- enviar ----
 const out = document.getElementById("out");
