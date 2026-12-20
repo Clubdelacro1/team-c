@@ -108,6 +108,9 @@ textarea{min-height:80px;resize:vertical}
 .total .n{font-family:var(--display);font-size:22px;font-variant-numeric:tabular-nums}
 .pay{background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-bottom:20px}
 .pay .alias{font-family:var(--display);font-size:24px;font-weight:700}
+.wa{display:flex;gap:8px;flex-wrap:wrap}
+.done .wa{justify-content:center;margin:6px 0 10px}
+.btn.wab{background:#25D366;color:#fff;font-size:15px;padding:10px 14px}
 .msg{border-radius:12px;padding:12px 14px;margin-top:12px;font-weight:700}
 .msg.err{background:var(--meat-soft);color:var(--meat)}
 .done{text-align:center;padding:28px 12px}
@@ -175,7 +178,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;margin-top:40px}
       <div class="field"><label for="fav">¿Cuál es tu comida favorita, o algo que no podría faltar? 😝</label><input id="fav" name="fav" type="text"></div>
       <div class="field"><label for="alergia">¿Sos alérgicx a algún alimento, o hay algo que nos quieras contar?</label><p class="help">Si es así, el primer día acercate a la cocina así sabemos quién sos y te guardamos tu plato.</p><textarea id="alergia" name="alergia"></textarea></div>
 
-      <div class="pay"><div class="help" style="margin:0 0 2px">Pago por transferencia al alias</div><div class="alias">ferlucino</div></div>
+      <div class="pay"><div class="help" style="margin:0 0 2px">Pago por transferencia al alias</div><div class="alias">ferlucino</div><p class="help" style="margin:10px 0 8px">📲 Después de transferir, <b>mandá el comprobante por WhatsApp a Rober o a Fer</b>:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div></div>
       <div class="field"><span class="q">¿Cómo abonás? <span class="req">*</span></span>
         <div class="opts">
           <label class="opt"><input type="radio" name="pago" value="Transferencia al alias ferlucino"><span class="t">Transferencia al alias ferlucino</span></label>
@@ -307,7 +310,7 @@ f.addEventListener("submit", async e => {
     const r = await fetch(SHEET_URL, { method: "POST", body: JSON.stringify(datos), headers: { "Content-Type": "text/plain;charset=utf-8" } });
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || "error");
-    f.innerHTML = `<div class="done"><h2>¡Listo, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada.</p><p>Total: <b>${money(datos.total)}</b><br>Alias para transferir: <b>ferlucino</b></p><p class="help">Nos vemos en El Campito.</p></div>`;
+    f.innerHTML = `<div class="done"><h2>¡Listo, ${esc(datos.nombre.split(" ")[0])}! 🎉</h2><p>Tu inscripción quedó anotada.</p><p>Total: <b>${money(datos.total)}</b><br>Alias para transferir: <b>ferlucino</b></p><p>📲 Mandá el comprobante por WhatsApp a Rober o a Fer:</p><div class="wa"><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491123357818?text=Hola%20Rober!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Rober · 11 2335-7818</a><a class="btn wab" target="_blank" rel="noopener" href="https://wa.me/5491124095175?text=Hola%20Fer!%20Te%20mando%20el%20comprobante%20de%20la%20inscripci%C3%B3n%20a%20la%20Cocina%20de%20La%20Revo%202027">💬 Fer · 11 2409-5175</a></div><p class="help">Nos vemos en El Campito.</p></div>`;
     f.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (x) {
     b.disabled = false; b.textContent = "Enviar inscripción";
